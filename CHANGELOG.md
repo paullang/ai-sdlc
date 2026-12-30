@@ -6,6 +6,8 @@ This file lists the changes that matter to teams using the template. Versions fo
 
 ### Added
 
+- Sixteen review skills, all named with the prefix `review-`, each with a short set of starter rules for a policy owner to maintain.
+- `context/rubric.yaml` maps each unscored attribute to the review skills it triggers, and `score.py <intake.md>` lists the reviews that a spec needs.
 - `score.py` with no arguments scores every open intake against the current rubric, and writes the ranking to `backlog.csv`.
 - `score.py --approve` sets an intake to approved, and records `score_at_approval` and `rubric_version_at_approval`. It refuses to change them once they are set.
 - The README explains that a pull request changing `context/rubric.yaml` must include the regenerated `backlog.csv`.
