@@ -6,6 +6,8 @@ This file lists the changes that matter to teams using the template. Versions fo
 
 ### Added
 
+- `engineering-kit/`: starter files that engineering can copy into a code repo, including agent instructions, a review checklist, a pull request template and a testing convention.
+- Example CI checks for secrets, valid skills, an up-to-date `backlog.csv` and unchanged approval records.
 - Four workflow skills: `intake-interview`, `write-intent`, `write-spec` and `review-considerations`.
 - Sixteen review skills, all named with the prefix `review-`, each with a short set of starter rules for a policy owner to maintain.
 - `context/rubric.yaml` maps each unscored attribute to the review skills it triggers, and `score.py <intake.md>` lists the reviews that a spec needs.
