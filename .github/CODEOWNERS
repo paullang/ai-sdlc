@@ -1,0 +1,44 @@
+# Who must approve a change to each part of the repo.
+#
+# These are placeholder roles. To use this file:
+#   1. Replace <your-org> and the team names with real GitHub teams or users.
+#   2. Remove the "# " in front of each line that you want to use.
+#   3. Require a review from code owners in the branch protection settings.
+#
+# If more than one line matches a file, the last one applies.
+
+# Everything else
+# *                                         @<your-org>/product-operations
+
+# Product context and prioritization
+# /context/                                 @<your-org>/product-leadership
+# /context/rubric.yaml                      @<your-org>/intake-approvers
+
+# Workflow skills
+# /skills/intake-interview/                 @<your-org>/product-operations
+# /skills/write-intent/                     @<your-org>/product-operations
+# /skills/write-spec/                       @<your-org>/product-operations
+# /skills/review-considerations/            @<your-org>/product-operations
+
+# Review skills, each owned by the team that owns the policy
+# /skills/review-analytics-instrumentation/ @<your-org>/analytics
+# /skills/review-architecture/              @<your-org>/architecture
+# /skills/review-brand/                     @<your-org>/brand
+# /skills/review-compliance/                @<your-org>/compliance
+# /skills/review-cost/                      @<your-org>/finance
+# /skills/review-credit-risk/               @<your-org>/credit-risk
+# /skills/review-dependent-teams/           @<your-org>/product-operations
+# /skills/review-fraud-risk/                @<your-org>/fraud-risk
+# /skills/review-legal/                     @<your-org>/legal
+# /skills/review-model-risk/                @<your-org>/model-risk
+# /skills/review-operational-readiness/     @<your-org>/operations
+# /skills/review-performance/               @<your-org>/engineering
+# /skills/review-privacy/                   @<your-org>/privacy
+# /skills/review-security/                  @<your-org>/security
+# /skills/review-third-party/               @<your-org>/vendor-management
+# /skills/review-ux/                        @<your-org>/design
+
+# Files that engineering owns
+# /engineering-kit/                         @<your-org>/engineering
+# /ops/                                     @<your-org>/operations
+# /templates/plan.md                        @<your-org>/engineering

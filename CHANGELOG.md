@@ -6,6 +6,8 @@ This file lists the changes that matter to teams using the template. Versions fo
 
 ### Added
 
+- `AGENTS.md` with instructions for any AI assistant, and a `CLAUDE.md` that imports it.
+- A pull request template, and a `CODEOWNERS` file with a placeholder owner for each skill.
 - `ops/`: templates for instrumentation, outcome reviews, signal intents, incidents and runbooks.
 - `engineering-kit/`: starter files that engineering can copy into a code repo, including agent instructions, a review checklist, a pull request template and a testing convention.
 - Example CI checks for secrets, valid skills, an up-to-date `backlog.csv` and unchanged approval records.
