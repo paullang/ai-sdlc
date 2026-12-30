@@ -6,6 +6,7 @@ This file lists the changes that matter to teams using the template. Versions fo
 
 ### Added
 
+- Four workflow skills: `intake-interview`, `write-intent`, `write-spec` and `review-considerations`.
 - Sixteen review skills, all named with the prefix `review-`, each with a short set of starter rules for a policy owner to maintain.
 - `context/rubric.yaml` maps each unscored attribute to the review skills it triggers, and `score.py <intake.md>` lists the reviews that a spec needs.
 - `score.py` with no arguments scores every open intake against the current rubric, and writes the ranking to `backlog.csv`.
