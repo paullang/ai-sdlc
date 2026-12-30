@@ -13,6 +13,8 @@ Open `templates/spec.md`, the intent, the intake, and the files in `context/`. A
 
 Check that the intent has `status: approved`, that its approval has been merged, and that its customer validation section is complete. If not, stop and tell the PM what is missing. A parent intent that has children does not get its own spec, so ask which child to work on.
 
+A signal intent has an `affected_spec` field, because a production signal opened it. Its `intake` is the one behind the affected spec. Take the metric, baseline, target and outcome period from the signal intent wherever this skill says to take them from the intake.
+
 ## Rules
 
 - Describe behavior. Leave the design of the code to engineering.

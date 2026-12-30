@@ -11,7 +11,7 @@ These show whether the framework itself is helping.
 | Intake to approved spec | Calendar days from the date the intake is submitted to the date the spec is merged. Report the median. | `submitted_on` in the intake, and the merge date of the spec |
 | Requirements escape rate | Defects and change requests caused by a missing, wrong or unclear requirement and found after spec approval, divided by all defects and change requests found after spec approval. | The team's tracker, with a cause label on each item |
 | Post-approval spec churn | Acceptance criteria added, changed or withdrawn after approval, divided by the number of criteria at approval. | The git history of `spec.md` |
-| Outcome hit rate | Outcome reviews that met the intake target, divided by all outcome reviews completed in the period. | Outcome review records |
+| Outcome hit rate | Outcome reviews that met the intake target, divided by all outcome reviews completed in the period. | The `result` field in each `outcome-review.md` |
 
 Some churn is healthy, because teams learn while they build. Look at the reasons for a change before you treat a high number as a problem.
 
