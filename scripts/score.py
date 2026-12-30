@@ -107,6 +107,13 @@ def load_rubric(path: Path) -> dict:
                 )
         attribute["values"] = {normalize(key): points for key, points in values.items()}
 
+    review_lists = {"always_review": rubric.get("always_review")}
+    for name, attribute in rubric["considerations"].items():
+        review_lists[name] = attribute.get("reviews") if isinstance(attribute, dict) else None
+    for name, reviews in review_lists.items():
+        if not isinstance(reviews, list) or not all(isinstance(item, str) for item in reviews):
+            raise SetupError(f"{path}: '{name}' needs a list of review skills.")
+
     total = sum(attribute["weight"] for attribute in rubric["scoring"].values())
     if abs(total - 100) > 0.001:
         raise SetupError(f"{path}: the weights add up to {total:g}, but they must add up to 100.")
@@ -194,6 +201,18 @@ def calculate_score(fields: dict, rubric: dict) -> float:
     return round(total, 1)
 
 
+def find_reviews(fields: dict, rubric: dict) -> dict[str, list[str]]:
+    """Return each review skill that applies, with the reasons it applies."""
+    reviews = {name: ["applies to every spec"] for name in rubric["always_review"]}
+    for name, attribute in rubric["considerations"].items():
+        answer = normalize(fields[name])
+        if answer == "no":
+            continue
+        for review in attribute["reviews"]:
+            reviews.setdefault(review, []).append(f"{name}: {answer}")
+    return reviews
+
+
 def print_score(fields: dict, rubric: dict) -> None:
     print(f"{fields['id']}: {fields['title']}")
     print(f"Rubric version {rubric['version']}\n")
@@ -214,12 +233,9 @@ def print_score(fields: dict, rubric: dict) -> None:
     print(f"Recommendation: {band['label']}. {band.get('advice', '')}".rstrip())
     print("The score is a recommendation. The intake approver makes the decision.")
 
-    flagged = [
-        name if normalize(fields[name]) == "yes" else f"{name} (unknown)"
-        for name in rubric["considerations"]
-        if normalize(fields[name]) != "no"
-    ]
-    print(f"\nNeeds review in the spec: {', '.join(flagged) if flagged else 'nothing flagged'}")
+    print("\nReviews the spec needs:")
+    for review, reasons in find_reviews(fields, rubric).items():
+        print(f"  {review:<34}{', '.join(reasons)}")
 
 
 def print_problems(path: Path, problems: list[str]) -> None:

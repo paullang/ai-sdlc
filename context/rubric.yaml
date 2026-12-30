@@ -75,15 +75,55 @@ bands:
 
 # Unscored attributes. They decide which review skills apply to the spec.
 # Every one accepts yes, no or unknown. Treat unknown as yes until it is settled.
+# Each name under "reviews" is a folder in skills/. Changing this mapping does not
+# change any score, so the version stays the same.
 considerations:
-  customer_facing: Will customers or partners see or use the change?
-  personal_data: Does it collect, use, store or share personal data?
-  moves_money: Does it move money, or change how money moves?
-  credit_or_settlement_exposure: Could the company be out of pocket if a payment does not settle or a customer does not pay?
-  regulated_activity: Does it touch an activity that a regulator, scheme or industry standard governs?
-  changes_terms_or_pricing: Does it change contract terms, pricing or claims made to customers?
-  uses_ai_model: Does it use an AI model to decide, recommend or draft anything?
-  new_third_party: Does it add a vendor, or send an existing vendor new kinds of data?
-  architecture_change: Does it add a service, a data store or an integration?
-  high_volume_or_low_latency: Does it have demanding volume or response time needs?
-  needs_other_teams: Does another team have to build, change or approve something?
+  customer_facing:
+    question: Will customers or partners see or use the change?
+    reviews: [review-ux, review-brand]
+
+  personal_data:
+    question: Does it collect, use, store or share personal data?
+    reviews: [review-privacy]
+
+  moves_money:
+    question: Does it move money, or change how money moves?
+    reviews: [review-fraud-risk, review-compliance]
+
+  credit_or_settlement_exposure:
+    question: >-
+      Could the company be out of pocket if a payment does not settle or a customer does not pay?
+      Examples are cards, loans, BNPL, long payment terms, paying out before funds settle,
+      prefunding and chargebacks.
+    reviews: [review-credit-risk]
+
+  regulated_activity:
+    question: Does it touch an activity that a regulator, scheme or industry standard governs?
+    reviews: [review-compliance, review-legal]
+
+  changes_terms_or_pricing:
+    question: Does it change contract terms, pricing or claims made to customers?
+    reviews: [review-legal, review-brand]
+
+  uses_ai_model:
+    question: Does it use an AI model to decide, recommend or draft anything?
+    reviews: [review-model-risk, review-cost]
+
+  new_third_party:
+    question: Does it add a vendor, or send an existing vendor new kinds of data?
+    reviews: [review-third-party, review-cost]
+
+  architecture_change:
+    question: Does it add a service, a data store or an integration?
+    reviews: [review-architecture, review-cost]
+
+  high_volume_or_low_latency:
+    question: Does it have demanding volume or response time needs?
+    reviews: [review-performance, review-architecture]
+
+  needs_other_teams:
+    question: Does another team have to build, change or approve something?
+    reviews: [review-dependent-teams]
+
+# These reviews apply to every spec, whatever the intake says.
+always_review: [review-security, review-analytics-instrumentation, review-operational-readiness]
