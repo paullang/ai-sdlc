@@ -42,7 +42,8 @@ You need [Python](https://www.python.org/downloads/) 3.10 or later. On a Mac, ty
    - [pm-skills](https://github.com/product-on-purpose/pm-skills) (Apache 2.0) is a broad set of product management skills.
    - [OpenSpec](https://github.com/Fission-AI/OpenSpec) (MIT) is optional, for teams that want a living library of specs.
 5. **Assign owners.** Put real teams in [`.github/CODEOWNERS`](.github/CODEOWNERS), and ask each policy owner to replace the starter rules in their review skill.
-6. **Try it.** Ask your AI assistant: "Interview me for a new intake."
+6. **Make the checks required.** Two [checks](engineering-kit/README.md#example-checks) run on every pull request: a scan for secrets, and a check of the skills, approvals and backlog. They block a merge only after you require them in the branch protection settings.
+7. **Try it.** Ask your AI assistant: "Interview me for a new intake."
 
 ## Using it with Claude
 
