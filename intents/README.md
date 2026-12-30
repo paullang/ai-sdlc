@@ -47,4 +47,6 @@ Take the next free number when you open the pull request. If two pull requests c
 
 A file is approved when its pull request is merged by the named approver. The author sets `status: approved` in that pull request, so the merge makes the status true. The next stage starts only after the merge.
 
+Intakes have one extra step. Run `python scripts/score.py --approve <path to intake.md>` in the approval pull request. It sets the status to approved, and records the score and the rubric version that applied on that day.
+
 Keep unfinished work in `drafts/`, which git ignores. Keep sensitive data out of git entirely, and link to where it is stored.

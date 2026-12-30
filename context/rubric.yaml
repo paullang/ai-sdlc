@@ -2,7 +2,9 @@
 #
 # These weights are a starting point. Agree on them with the people who approve
 # intakes, and change them through a pull request so that the history is kept.
+# That pull request must include the regenerated backlog.csv. See the README.
 
+# Add 1 whenever you change a weight, a value, its points or a band.
 version: 1
 
 # Scored attributes. Weights must add up to 100. Points run from 0 to 10.

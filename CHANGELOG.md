@@ -1,0 +1,17 @@
+# Changelog
+
+This file lists the changes that matter to teams using the template. Versions follow [Semantic Versioning](https://semver.org/).
+
+## Unreleased
+
+### Added
+
+- `score.py` with no arguments scores every open intake against the current rubric, and writes the ranking to `backlog.csv`.
+- `score.py --approve` sets an intake to approved, and records `score_at_approval` and `rubric_version_at_approval`. It refuses to change them once they are set.
+- The README explains that a pull request changing `context/rubric.yaml` must include the regenerated `backlog.csv`.
+
+### Changed
+
+- `context/rubric.yaml` must have a `version` that is a whole number. Increase it with every change to the scoring.
+- The intake status `accepted` is now `approved`, to match intents and specs.
+- `score.py` always uses `context/rubric.yaml`. The `--rubric` option is gone, so that every recorded score comes from the shared rubric.
