@@ -28,6 +28,10 @@ Use a parent intent when the work needs more than one spec. The parent holds the
 
 Engineering may keep `plan.md` in the code repo instead. In that case, link to it from the spec.
 
+After a spec is built, its folder also holds `instrumentation.md` and `outcome-review.md`. Their templates are in `ops/`.
+
+A production problem can open an intent too. Use `ops/signal-intent.md`, and give it the next free number. It refers to the intake of the feature that it affects, and does not need its own.
+
 ## IDs
 
 One number follows the work through every stage.

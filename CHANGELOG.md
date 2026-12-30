@@ -6,6 +6,7 @@ This file lists the changes that matter to teams using the template. Versions fo
 
 ### Added
 
+- `ops/`: templates for instrumentation, outcome reviews, signal intents, incidents and runbooks.
 - `engineering-kit/`: starter files that engineering can copy into a code repo, including agent instructions, a review checklist, a pull request template and a testing convention.
 - Example CI checks for secrets, valid skills, an up-to-date `backlog.csv` and unchanged approval records.
 - Four workflow skills: `intake-interview`, `write-intent`, `write-spec` and `review-considerations`.
@@ -17,6 +18,7 @@ This file lists the changes that matter to teams using the template. Versions fo
 
 ### Changed
 
+- `write-spec` accepts a signal intent, and takes the success metric from it instead of from the intake.
 - `context/rubric.yaml` must have a `version` that is a whole number. Increase it with every change to the scoring.
 - The intake status `accepted` is now `approved`, to match intents and specs.
 - `score.py` always uses `context/rubric.yaml`. The `--rubric` option is gone, so that every recorded score comes from the shared rubric.
