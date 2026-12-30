@@ -1,0 +1,50 @@
+# Intents
+
+Each piece of work gets one folder here. The folder holds every approved artifact for that work, so the whole trail from request to plan is in one place.
+
+## Folder layout
+
+```
+intents/
+  012-invoice-reminders/        a single intent
+    intake.md
+    intent.md
+    spec.md
+    plan.md
+  013-supplier-onboarding/      a parent intent
+    intake.md
+    intent.md                   the parent, which lists its children
+    a-document-upload/          a child intent
+      intent.md
+      spec.md
+      plan.md
+    b-bank-verification/
+      intent.md
+      spec.md
+      plan.md
+```
+
+Use a parent intent when the work needs more than one spec. The parent holds the shared problem and outcome. Each child covers one part that can ship on its own.
+
+Engineering may keep `plan.md` in the code repo instead. In that case, link to it from the spec.
+
+## IDs
+
+One number follows the work through every stage.
+
+| Artifact | Single or parent | Child |
+| --- | --- | --- |
+| Intake | `INTAKE-013` | Shares the parent intake |
+| Intent | `INTENT-013` | `INTENT-013A` |
+| Spec | `SPEC-013` | `SPEC-013A` |
+| Plan | `PLAN-013` | `PLAN-013A` |
+
+Acceptance criteria are numbered within a spec. Outside the spec, always write both IDs, for example `SPEC-013A AC-2`.
+
+Take the next free number when you open the pull request. If two pull requests claim the same number, the second one to merge changes its number.
+
+## Approval
+
+A file is approved when its pull request is merged by the named approver. The author sets `status: approved` in that pull request, so the merge makes the status true. The next stage starts only after the merge.
+
+Keep unfinished work in `drafts/`, which git ignores. Keep sensitive data out of git entirely, and link to where it is stored.
