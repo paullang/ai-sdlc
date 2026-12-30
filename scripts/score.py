@@ -15,7 +15,6 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
-import datetime
 import re
 import sys
 from pathlib import Path
@@ -31,6 +30,7 @@ except ImportError:
 
 DEFAULT_RUBRIC = Path(__file__).resolve().parent.parent / "context" / "rubric.yaml"
 MAX_POINTS = 10
+PERIOD = re.compile(r"[1-9][0-9]* (day|week|month)s?")
 CONSIDERATION_VALUES = ("yes", "no", "unknown")
 PLACEHOLDERS = {"", "tbd", "todo", "tbc", "n/a", "na", "none", "unknown", "?"}
 
@@ -139,8 +139,10 @@ def find_problems(fields: dict, body: str, rubric: dict) -> list[str]:
     for name in ("outcome_baseline", "outcome_target"):
         if not re.search(r"\d", normalize(fields.get(name))):
             problems.append(f"{name} must contain a number, so that the result can be compared.")
-    if not isinstance(fields.get("outcome_review_date"), datetime.date):
-        problems.append("outcome_review_date must be a date written as YYYY-MM-DD.")
+    if not PERIOD.fullmatch(normalize(fields.get("outcome_period"))):
+        problems.append(
+            "outcome_period must be a length of time after launch, such as 90 days, 12 weeks or 6 months."
+        )
 
     allowed_values = {name: tuple(item["values"]) for name, item in rubric["scoring"].items()}
     allowed_values.update({name: CONSIDERATION_VALUES for name in rubric["considerations"]})

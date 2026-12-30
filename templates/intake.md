@@ -10,7 +10,7 @@ submitted_on:             # YYYY-MM-DD
 outcome_metric:           # For example: median days to approve an invoice
 outcome_baseline:         # Today's number, with its unit. Use 0 for something new.
 outcome_target:           # The number you commit to, with its unit
-outcome_review_date:      # YYYY-MM-DD, the date you will compare the result with the target
+outcome_period:           # How long after launch to compare the result with the target, for example: 90 days
 
 # Scored attributes. context/rubric.yaml lists the questions and the allowed values.
 strategic_alignment:
