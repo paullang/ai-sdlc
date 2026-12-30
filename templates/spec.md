@@ -74,7 +74,9 @@ A skill gives advice. The named owner makes the decision.
 | --- | --- | --- | --- |
 | | | | |
 
-**Outcome review date:** <!-- YYYY-MM-DD, from the intake -->
+**Outcome period:** <!-- From the intake, for example 90 days after launch -->
+
+**Outcome review date:** <!-- Leave blank until launch. Then add the outcome period to the launch date, and write it as YYYY-MM-DD. -->
 
 **Outcome review owner:**
 
