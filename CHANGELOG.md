@@ -6,6 +6,7 @@ This file lists the changes that matter to teams using the template. Versions fo
 
 ### Added
 
+- The secret scan and the product checks now run on every pull request in this repo.
 - A full README with the process at a glance, setup steps, storage tiers, tracker linking and metrics.
 - `AGENTS.md` with instructions for any AI assistant, and a `CLAUDE.md` that imports it.
 - A pull request template, and a `CODEOWNERS` file with a placeholder owner for each skill.
