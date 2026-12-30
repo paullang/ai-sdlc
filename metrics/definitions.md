@@ -17,7 +17,7 @@ Some churn is healthy, because teams learn while they build. Look at the reasons
 
 ## Outcome and guardrail metrics
 
-Each intake names one **success metric**, with a baseline, a target and a review date. The spec carries it forward unchanged.
+Each intake names one **success metric**, with a baseline, a target and an outcome period, such as 90 days after launch. The spec carries them forward unchanged. The review date is set at launch, by adding the outcome period to the launch date.
 
 A **guardrail metric** is something that must not get worse while the success metric improves. Choose two to four for each spec, and set the alert threshold before launch.
 

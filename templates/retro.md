@@ -7,7 +7,7 @@ participants: []          # Roles are enough
 
 # Retro: <title>
 
-<!-- Hold the retro soon after launch. The outcome review happens later, on the date set in the spec. -->
+<!-- Hold the retro soon after launch. The outcome review happens later, when the outcome period ends. -->
 
 ## What worked
 
@@ -29,4 +29,4 @@ participants: []          # Roles are enough
 | Requirements escape rate | | | |
 | Post-approval spec churn | | | |
 
-**Outcome target:** <!-- Copy the target and the review date from the spec. The result is recorded in the outcome review. -->
+**Outcome target:** <!-- Copy the target from the spec, and give the review date that was set at launch. The result is recorded in the outcome review. -->
