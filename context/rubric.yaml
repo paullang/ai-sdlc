@@ -1,0 +1,87 @@
+# Prioritization rubric, read by scripts/score.py and by the intake skill.
+#
+# These weights are a starting point. Agree on them with the people who approve
+# intakes, and change them through a pull request so that the history is kept.
+
+version: 1
+
+# Scored attributes. Weights must add up to 100. Points run from 0 to 10.
+# Score = sum of (weight x points / 10), so the result is between 0 and 100.
+scoring:
+  strategic_alignment:
+    question: How directly does this support a goal in context/product-context.md?
+    weight: 20
+    values:
+      none: 0
+      indirect: 4
+      direct: 10
+
+  business_value:
+    question: How large is the benefit in the business case, compared with other work this year?
+    weight: 25
+    values:
+      low: 2
+      medium: 6
+      high: 10
+
+  customer_reach:
+    question: What share of target customers has this problem?
+    weight: 15
+    values:
+      few: 2
+      some: 6
+      most: 10
+
+  evidence:
+    question: How strong is the evidence that the problem is real?
+    weight: 15
+    values:
+      assumption: 0
+      anecdotal: 4
+      observed: 7       # Several customers interviewed or watched
+      quantified: 10    # Backed by usage, support or financial data
+
+  urgency:
+    question: What happens if this waits for two quarters?
+    weight: 10
+    values:
+      no_impact: 0
+      growing_cost: 6
+      fixed_deadline: 10
+
+  effort:               # A smaller effort scores higher
+    question: What is engineering's rough estimate for the whole team?
+    weight: 15
+    values:
+      small: 10         # Up to two weeks
+      medium: 7         # Up to six weeks
+      large: 3          # Up to a quarter
+      very_large: 0     # More than a quarter. Consider child intents.
+
+# Score bands. The highest band whose minimum is met applies.
+# A band is a recommendation. The intake approver makes the decision.
+bands:
+  - min: 70
+    label: Prioritize
+    advice: Start discovery when the team has capacity.
+  - min: 45
+    label: Discuss
+    advice: Compare it with other candidates at the next prioritization review.
+  - min: 0
+    label: Park
+    advice: Decline it, or return when the evidence or the scope changes.
+
+# Unscored attributes. They decide which review skills apply to the spec.
+# Every one accepts yes, no or unknown. Treat unknown as yes until it is settled.
+considerations:
+  customer_facing: Will customers or partners see or use the change?
+  personal_data: Does it collect, use, store or share personal data?
+  moves_money: Does it move money, or change how money moves?
+  credit_or_settlement_exposure: Could the company be out of pocket if a payment does not settle or a customer does not pay?
+  regulated_activity: Does it touch an activity that a regulator, scheme or industry standard governs?
+  changes_terms_or_pricing: Does it change contract terms, pricing or claims made to customers?
+  uses_ai_model: Does it use an AI model to decide, recommend or draft anything?
+  new_third_party: Does it add a vendor, or send an existing vendor new kinds of data?
+  architecture_change: Does it add a service, a data store or an integration?
+  high_volume_or_low_latency: Does it have demanding volume or response time needs?
+  needs_other_teams: Does another team have to build, change or approve something?
