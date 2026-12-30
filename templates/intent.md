@@ -1,0 +1,66 @@
+---
+id: INTENT-000            # Add a letter for a child, for example INTENT-012A
+title:
+status: draft             # draft, approved, rejected, superseded
+owner:                    # The PM who is accountable for the outcome
+approver:                 # The person whose merge approves this file
+intake: INTAKE-000        # A child uses the parent's intake
+parent_id:                # Children only
+children: []              # Parents only, for example [INTENT-012A, INTENT-012B]
+phase:                    # Children only: 1 ships first, then 2, and so on
+---
+
+# Intent: <title>
+
+<!--
+An intent says what should change and why. It does not say how to build it.
+Keep it to one or two pages. Delete these comments as you fill in each section.
+-->
+
+## Problem
+
+<!-- Who has the problem, how often does it happen, and what does it cost them? Link to the evidence. -->
+
+## Proposed outcome
+
+<!-- What will be true when this is done? Restate the metric, baseline and target from the intake. A child states the part of the target that it contributes. -->
+
+## Affected users and systems
+
+<!-- Which personas, teams, products and integrations will notice the change? -->
+
+## Constraints
+
+<!-- Which dates, policies, contracts or technical limits must the solution respect? -->
+
+## Customer validation
+
+<!--
+Show that customers reacted to a prototype before the spec is written. A child may point to the parent's validation if it covers the child's scope.
+Keep names, recordings and other personal data outside git, and link to them.
+-->
+
+- **Prototype:** <!-- link -->
+- **Who saw it:** <!-- number of people and their roles or segments -->
+- **What they did and said:** <!-- the findings that matter, including the unfavorable ones -->
+- **What changed as a result:** <!-- or why nothing changed -->
+
+## Out of scope
+
+<!-- What might a reader expect to find here that you have decided to leave out? -->
+
+## Child intents
+
+<!-- Parents only. Delete this section otherwise. Each child should be able to ship on its own. -->
+
+| Phase | ID | Scope | Depends on |
+| --- | --- | --- | --- |
+| 1 | INTENT-000A | | |
+
+## Open questions
+
+<!-- The spec must answer each question or carry it forward. -->
+
+| # | Question | Who can answer it |
+| --- | --- | --- |
+| Q-1 | | |
