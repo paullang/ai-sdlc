@@ -1,7 +1,7 @@
 ---
 id: INTAKE-000
 title:
-status: submitted         # submitted, accepted, parked, declined
+status: submitted         # submitted, parked, approved, declined. Submitted and parked are open.
 submitter:
 approver:
 submitted_on:             # YYYY-MM-DD
@@ -32,6 +32,10 @@ new_third_party:
 architecture_change:
 high_volume_or_low_latency:
 needs_other_teams:
+
+# Written once by "score.py --approve". Leave both blank, and never edit them afterward.
+score_at_approval:
+rubric_version_at_approval:
 ---
 
 # Intake: <title>
@@ -39,6 +43,7 @@ needs_other_teams:
 <!--
 Run "python scripts/score.py <path to this file>" to check and score the intake.
 It will not produce a score until the business case and the measurable outcome are filled in.
+Do not write the score in this file. Current scores are in backlog.csv.
 -->
 
 ## Problem
@@ -63,4 +68,4 @@ It will not produce a score until the business case and the measurable outcome a
 
 ## Decision
 
-<!-- The approver fills this in: accepted, parked or declined, with the reason. Explain any decision that differs from the score. -->
+<!-- The approver fills this in: approved, parked or declined, with the reason. Explain any decision that differs from the score. -->
