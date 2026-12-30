@@ -1,0 +1,66 @@
+---
+id: INTAKE-000
+title:
+status: submitted         # submitted, accepted, parked, declined
+submitter:
+approver:
+submitted_on:             # YYYY-MM-DD
+
+# Measurable outcome. All four are required.
+outcome_metric:           # For example: median days to approve an invoice
+outcome_baseline:         # Today's number, with its unit. Use 0 for something new.
+outcome_target:           # The number you commit to, with its unit
+outcome_review_date:      # YYYY-MM-DD, the date you will compare the result with the target
+
+# Scored attributes. context/rubric.yaml lists the questions and the allowed values.
+strategic_alignment:
+business_value:
+customer_reach:
+evidence:
+urgency:
+effort:
+
+# Unscored attributes. Answer yes, no or unknown. They decide which reviews the spec needs.
+customer_facing:
+personal_data:
+moves_money:
+credit_or_settlement_exposure:
+regulated_activity:
+changes_terms_or_pricing:
+uses_ai_model:
+new_third_party:
+architecture_change:
+high_volume_or_low_latency:
+needs_other_teams:
+---
+
+# Intake: <title>
+
+<!--
+Run "python scripts/score.py <path to this file>" to check and score the intake.
+It will not produce a score until the business case and the measurable outcome are filled in.
+-->
+
+## Problem
+
+<!-- Who has the problem, and what happens today? Describe the problem, not a solution. -->
+
+## Business case
+
+<!-- Required. What is it worth to solve this, and how did you work that out? Show the numbers and the assumptions. Include what happens if you do nothing. -->
+
+## Measurable outcome
+
+<!-- Explain the numbers in the frontmatter. How is the metric measured, where does the baseline come from, and why is the target realistic? -->
+
+## Evidence
+
+<!-- Link to research, data, support cases or requests. Keep customer names and personal data outside git. -->
+
+## Known constraints and deadlines
+
+<!-- Which dates, contracts or policies apply? Write "None known" if there are none. -->
+
+## Decision
+
+<!-- The approver fills this in: accepted, parked or declined, with the reason. Explain any decision that differs from the score. -->
