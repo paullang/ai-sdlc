@@ -1,6 +1,60 @@
 # ai-sdlc
 
-A provider-neutral starting point for product teams that build with AI. The full README is in progress.
+A starting point for product teams that build with AI: shared skills, templates for each stage, and versioned storage for product decisions. It extends Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) with a business case at the start and a measured outcome at the end, and it works with any AI tool.
+
+## The process at a glance
+
+The playbook moves work through `intent.md`, `spec.md` and `plan.md`, and each one is approved before the next begins. This repo adds what a product team needs around those files.
+
+| Stage | Playbook baseline | Extension in this repo | Claude | Other tools |
+| --- | --- | --- | --- | --- |
+| **Intake** | An idea, a ticket or an alert starts an intent | A [gate](templates/intake.md) that requires a business case and a measurable outcome | `intake-interview` | Same skill |
+| **Prioritization** | Not a separate step | A [rubric](context/rubric.yaml) scored in code, and a ranked [backlog](backlog.csv) | `score.py` | Same script |
+| **Discovery** | AI synthesizes pain points from the sources | Personas and context that every skill reads | PM skills you install | Same skills |
+| **Design** | Combined with requirements in one session | A prototype before the spec | Prototype with Claude | Any design tool |
+| **Customer validation** | Not a separate step | Evidence from customers, required in the intent | Summarize the findings | Any assistant |
+| **Intent** | `intent.md`, approved by the product owner | [Parent and child intents](templates/intent.md) for large work | `write-intent` | Same skill |
+| **Spec** | `spec.md`, written with policies as skills | [Permanent IDs](templates/spec.md) for acceptance criteria, and 16 [review skills](skills/) with named owners | `write-spec`, `review-considerations` | Same skills |
+| **Plan and build** | `plan.md`, approved before any code is written | An [engineering kit](engineering-kit/README.md) that links the code to the spec | Claude Code in plan mode | Any agent that reads `AGENTS.md` |
+| **Test and review** | Continuous evals, and layers of AI and human review | Tests [named after acceptance criteria](engineering-kit/testing.md) | Code review with `REVIEW.md` | Any reviewer, same checklist |
+| **Agile tool** | One source of truth, or links in both directions | Stories that carry the spec ID and the criteria IDs | A tracker connector | The tracker's own integration |
+| **UAT** | Not a separate step | Sign-off for each acceptance criterion | Draft the test script | Any assistant |
+| **GTM** | Not covered | Your own launch process, starting from the approved spec | Draft launch material | Any assistant |
+| **Production signals** | A breached threshold writes the next intent | A [signal intent](ops/signal-intent.md) that is traced to the original spec | Draft it from the alert | Any monitoring agent |
+| **Measure** | Process measures for each practice | An [outcome review](ops/outcome-review.md) against the intake target | Draft the review | Any assistant |
+
+**Skills advise, and checks enforce.** A skill makes the right result likely, and cannot guarantee it. Put every requirement that is not negotiable in a CI check or a hook. There are [examples](engineering-kit/README.md#example-checks) to start from.
+
+## Getting started
+
+You need [Python](https://www.python.org/downloads/) 3.10 or later. On a Mac, type `python3` instead of `python`.
+
+1. **Create your repo.** Select **Use this template** on GitHub, then clone your new repo.
+2. **Describe your product.** Fill in the files in [`context/`](context/), and agree on the weights in `rubric.yaml` with the people who approve intakes.
+3. **Install the skills.**
+
+   ```
+   python -m pip install -r requirements.txt
+   python scripts/sync_skills.py
+   ```
+
+4. **Add general PM skills.** The skills here cover this workflow and its reviews. For discovery, PRDs and similar work, install a library that you like:
+   - [pm-skills](https://github.com/product-on-purpose/pm-skills) (Apache 2.0) is a broad set of product management skills.
+   - [OpenSpec](https://github.com/Fission-AI/OpenSpec) (MIT) is optional, for teams that want a living library of specs.
+5. **Assign owners.** Put real teams in [`.github/CODEOWNERS`](.github/CODEOWNERS), and ask each policy owner to replace the starter rules in their review skill.
+6. **Try it.** Ask your AI assistant: "Interview me for a new intake."
+
+## Using it with Claude
+
+**Claude Code** reads the synced skills from `.claude/skills/`. To have them in every project on your machine, run `python scripts/sync_skills.py --user`. Run the sync again after every change to `skills/`.
+
+**claude.ai** does not see skills that are installed only in Claude Code. On Team and Enterprise plans, an organization owner [publishes each skill](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization) to the organization after it merges here. PMs then have the same skills in claude.ai. They also need access to the templates and the rubric, for example through a GitHub connector or a project.
+
+## Using it with other tools
+
+- **Codex, Cursor and GitHub Copilot** read the synced skills from `.agents/skills/`.
+- **Any tool that supports it** reads [`AGENTS.md`](AGENTS.md) for the rules of this repo. `CLAUDE.md` only imports that file, so there is one source of truth.
+- **If a tool does not support skills,** ask it to open `skills/<name>/SKILL.md` and follow it. The skills are plain Markdown.
 
 ## Prioritization
 
@@ -9,9 +63,55 @@ Intakes store attribute values, and the script calculates the scores. Changing t
 | Command | What it does |
 | --- | --- |
 | `python scripts/score.py` | Scores every open intake (submitted or parked) and writes the ranking to `backlog.csv` |
-| `python scripts/score.py <intake.md>` | Checks and scores one intake, and does not change any file |
+| `python scripts/score.py <intake.md>` | Checks and scores one intake, lists the reviews that its spec will need, and does not change any file |
 | `python scripts/score.py --approve <intake.md>` | Sets the status to approved, and records the score and the rubric version. The script never changes that record afterward. |
 
-**Any pull request that changes `context/rubric.yaml` must include the regenerated `backlog.csv`.** Increase the `version` in the rubric, run `python scripts/score.py`, and commit both files. Reviewers can then see how the change affects the ranking, and not only the weights.
+**Any pull request that changes `context/rubric.yaml` must include the regenerated `backlog.csv`.** Increase the `version` in the rubric when the scoring changes, run `python scripts/score.py`, and commit both files. Reviewers can then see how the change affects the ranking, and not only the weights.
 
 Regenerate `backlog.csv` when you add, change or approve an intake too. If two pull requests conflict in that file, run the script again and do not merge it by hand.
+
+## Where to keep things
+
+| Tier | What belongs there | Where |
+| --- | --- | --- |
+| **Drafts** | Unfinished work and rough notes | `drafts/`, which git ignores |
+| **Product artifacts** | Intakes, intents, specs, plans and decisions | This repo |
+| **Sensitive data** | Customer names, recordings, contracts and personal data | Your approved system. Keep only a link here. |
+
+Git keeps everything that was ever committed, even after you delete the file. Use a secret scanner that runs before each commit, such as gitleaks. The engineering kit has a [ready-made configuration](engineering-kit/ci-examples/pre-commit-config.yaml).
+
+## Linking to your tracker
+
+Your tracker stays the system of record for the delivery of work. This repo holds what was decided and why.
+
+- **The epic** links to the spec at a commit SHA, so that everyone can see the exact version that was approved.
+- **Each story** carries the spec ID and the acceptance criteria that it covers, for example `SPEC-013A AC-2`.
+- **Pull requests and tests** in the code repo use the same IDs, so you can follow a requirement from the intake to the test that proves it.
+
+## Metrics
+
+Measure your current process first. Without a baseline, you cannot show that anything improved.
+
+| Metric | What it tells you |
+| --- | --- |
+| **Intake to approved spec** (days) | How quickly an idea becomes something that engineering can plan |
+| **Requirements escape rate** | How many problems come from a missing or unclear requirement |
+| **Post-approval spec churn** | How much changes after everyone agreed |
+| **Outcome hit rate** | How often a feature reaches the target set at intake |
+
+The [metric definitions](metrics/definitions.md) explain how to calculate each one and how to take a baseline. They also cover guardrail and DORA metrics.
+
+## What is in the repo
+
+| Folder | Contents |
+| --- | --- |
+| [`context/`](context/) | Product, personas, glossary and the rubric |
+| [`templates/`](templates/) | Intake, intent, spec, plan, decision record and retro |
+| [`skills/`](skills/) | 4 workflow skills and 16 review skills |
+| [`intents/`](intents/README.md) | One folder for each piece of work, and the rules for IDs |
+| [`decisions/`](decisions/README.md) | Decision records |
+| [`metrics/`](metrics/definitions.md) | Metric definitions |
+| [`engineering-kit/`](engineering-kit/README.md) | Starter files that engineering copies into code repos and owns |
+| [`ops/`](ops/) | Templates for instrumentation, outcome reviews, incidents and runbooks |
+
+Changes are listed in the [changelog](CHANGELOG.md). The license is [MIT](LICENSE).
