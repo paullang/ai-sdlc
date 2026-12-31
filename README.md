@@ -29,7 +29,7 @@ The playbook moves work through `intent.md`, `spec.md` and `plan.md`, and each o
 
 You need [Python](https://www.python.org/downloads/) 3.10 or later. On a Mac, type `python3` instead of `python`.
 
-1. **Create your repo.** Select **Use this template** on GitHub, then clone your new repo.
+1. **Create your product repo.** Select **Use this template** on GitHub, then clone your new repo. Keep it separate from your source code, and give it a name that shows the difference. For example, `sdlc-invoicing` holds the intakes, intents and specs, and `invoicing` holds the code.
 2. **Describe your product.** Fill in the files in [`context/`](context/), and agree on the weights in `rubric.yaml` with the people who approve intakes.
 3. **Set up the tools.** Your repo already includes the skills for coding tools. The scripts need one Python package:
 
@@ -116,7 +116,7 @@ Your tracker stays the system of record for the delivery of work. This repo hold
 
 - **The epic** links to the spec at a commit SHA, so that everyone can see the exact version that was approved.
 - **Each story** carries the spec ID and the acceptance criteria that it covers, for example `SPEC-013A AC-2`.
-- **Pull requests and tests** in the code repo use the same IDs, so you can follow a requirement from the intake to the test that proves it.
+- **Pull requests and tests** in the [code repo](engineering-kit/README.md) use the same IDs, so you can follow a requirement from the intake to the test that proves it.
 
 ## Metrics
 
