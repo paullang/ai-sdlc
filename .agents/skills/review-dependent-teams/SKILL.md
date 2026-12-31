@@ -11,7 +11,7 @@ Use this review when another team has to build, change, approve or support somet
 
 ## Questions to ask the PM
 
-Ask only what the intake, the intent and the draft spec do not already answer.
+Ask only what the intake, the intent and the draft spec do not already answer. Start with the Systems affected section of the spec, because the owner of each system may have work to do.
 
 - Which teams have to build, change, approve or support something?
 - What exactly have you asked each team for, and by when?

@@ -6,7 +6,7 @@ This repo holds a product team's intakes, intents, specs and decisions, and the 
 
 | Path | Contents |
 | --- | --- |
-| `context/` | Product, personas, glossary and the prioritization rubric. Read it before you draft anything. |
+| `context/` | Product, systems, personas, glossary and the prioritization rubric. Read it before you draft anything. |
 | `templates/` | The structure of every document |
 | `skills/` | The canonical skills. Edit them here, and never in `.claude/skills/` or `.agents/skills/`, which are copies. |
 | `intents/` | One folder for each piece of work, grouped by product if there are several. `intents/README.md` explains the layout and the IDs. |
@@ -23,6 +23,7 @@ Intake, then intent, then spec, then plan. Each stage starts only after the file
 
 | To do this | Use this skill |
 | --- | --- |
+| Fill in or update the files in `context/` | `write-context` |
 | Turn a request into an intake | `intake-interview` |
 | Draft an intent from an approved intake | `write-intent` |
 | Draft a spec from an approved intent | `write-spec` |

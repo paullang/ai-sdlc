@@ -17,10 +17,11 @@ A signal intent has an `affected_spec` field, because a production signal opened
 
 ## Rules
 
-- Describe behavior. Leave the design of the code to engineering.
+- Describe behavior. Leave the design of the code to engineering, and keep file names, classes and database tables out of the requirements.
+- Read code, but never change it.
 - Trace every requirement to the intent. If a new idea comes up, ask the PM whether it belongs here or in a new intake.
 - Copy the success metric, baseline, target and outcome period from the intake without changing them.
-- Do not guess the answer to an open question. Carry it forward with an owner and a date.
+- Do not guess the answer to an open question. Carry it forward with an owner and a date. If nobody has agreed on a date, write "Date not set" and tell the PM.
 
 ## Rules for acceptance criteria IDs
 
@@ -31,12 +32,17 @@ A signal intent has an `affected_spec` field, because a production signal opened
 ## Steps
 
 1. **Create the file.** Save `spec.md` next to the intent, with the same number and letter. Set `framework_version` to the latest release in the ai-sdlc changelog, or to `unreleased`.
-2. **Write the summary and the requirements.** Number the requirements R-1, R-2 and so on.
-3. **Write the acceptance criteria.** Cover every requirement at least once, and include failure cases. Each criterion should have one clear result: pass or fail.
-4. **Write the measurement section.** Add two to four guardrail metrics from `metrics/definitions.md` or from the PM, each with a threshold and a person who responds. Leave the outcome review date blank until launch.
-5. **Include the required instrumentation criterion.** At least one acceptance criterion must confirm that the instrumentation events fire. Use real event names.
-6. **Run the `review-considerations` skill.** It completes the Considerations section. Add any requirements or criteria that come out of it.
-7. **Answer or carry forward every open question** from the intent.
+2. **Find the systems that the feature touches.** Use `context/systems.md`, and ask the PM to confirm the list. For each system, open its repo and read enough to learn what exists today: the current behavior, the interfaces that others use, and any limits. Record it in the Systems affected section, with the commit that you read.
+   - If you cannot open a repo, ask the PM to add it to the session. If that is not possible, write "Not read", and add an open question for the team that owns it.
+   - If the code already does part of the job, or conflicts with the intent, tell the PM and ask what should happen. If they cannot decide yet, keep today's behavior in the draft and add an open question.
+   - If the feature needs a system that is not on the list, add an open question, and suggest an update to `context/systems.md`.
+   - If there is no code yet, write "No existing systems".
+3. **Write the summary and the requirements.** Number the requirements R-1, R-2 and so on.
+4. **Write the acceptance criteria.** Cover every requirement at least once, and include failure cases. Each criterion should have one clear result: pass or fail.
+5. **Write the measurement section.** Add two to four guardrail metrics from `metrics/definitions.md` or from the PM, each with a threshold and a person who responds. If either is not agreed yet, add an open question. Leave the outcome review date blank until launch.
+6. **Include the required instrumentation criterion.** At least one acceptance criterion must confirm that the instrumentation events fire. Use real event names. If you do not know the naming convention, propose names and add an open question.
+7. **Run the `review-considerations` skill.** It completes the Considerations section. If another team owns an affected system, include the `review-dependent-teams` review even if the intake says that no other team is needed. Add each proposal that the PM accepts as a requirement or a criterion.
+8. **Answer or carry forward every open question** from the intent.
 
 ## Check before you hand over
 
@@ -45,6 +51,7 @@ A signal intent has an `affected_spec` field, because a production signal opened
 - At least one criterion covers instrumentation.
 - The success metric, baseline, target and outcome period match the intake.
 - Every review that applies has a row in the Considerations section.
+- Every affected system names the commit that was read, or has an open question.
 
 Leave the status as `draft`. Tell the PM which reviews are still open, and which owners they need to talk to. The approver approves the spec by merging its pull request.
 
