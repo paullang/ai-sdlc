@@ -11,9 +11,15 @@ This file lists the changes that matter to teams using the template. Versions fo
 ### Added
 
 - `write-context` interviews the PM, reads the documents they share, and fills in or updates the files in `context/`.
+- `context/systems.md` lists the systems that make up the product, with the repo and the owner of each one.
+- The spec template has a "Systems affected" section, and the plan templates have a `repo` field.
+- The README explains how this repo differs from the playbook.
 
 ### Changed
 
+- `write-spec` reads the existing code that a feature touches, and records what it has to fit into.
+- A spec that touches several code repos has one plan in each.
+- `review-dependent-teams` starts from the owners of the affected systems.
 - `intake-interview` suggests `write-context` when the strategy is still empty.
 
 ## v0.3.1 (2026-12-31)

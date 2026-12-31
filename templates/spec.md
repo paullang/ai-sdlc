@@ -43,6 +43,18 @@ At least one criterion must confirm that the instrumentation events fire. The ro
 | AC-2 | Given , when , then . | R-2 | UAT |
 | AC-3 | Required: given a user completes `<action>`, when the action succeeds, then the event `<event_name>` is recorded once with `<properties>`. | Measurement | Automated test |
 
+## Systems affected
+
+<!--
+Which existing systems does this touch? Take them from context/systems.md.
+Describe what each one does today, and leave the design to the plan. If there is no code yet, write "No existing systems".
+Engineering adds a link to each plan once it exists.
+-->
+
+| System | Owner | What exists today that this must fit into | Code read at | Plan |
+| --- | --- | --- | --- | --- |
+| | | | <!-- repo and commit SHA, or "Not read" --> | |
+
 ## Considerations
 
 <!--

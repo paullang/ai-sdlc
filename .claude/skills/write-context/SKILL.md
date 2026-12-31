@@ -1,20 +1,20 @@
 ---
 name: write-context
-description: Drafts or updates the shared context files (product-context.md, personas.md and glossary.md) by interviewing the PM and reading documents they share. Use when setting up a new product repo, when the context files are still stubs, or when the strategy, customers or personas change. It does not change the prioritization rubric.
+description: Drafts or updates the shared context files (product-context.md, systems.md, personas.md and glossary.md) by interviewing the PM and reading documents they share. Use when setting up a new product repo, when the context files are still stubs, or when the strategy, customers, systems or personas change. It does not change the prioritization rubric.
 ---
 
 # Write the context
 
-Record what the product is, who it serves and where it is going. The other skills read these files, so a mistake here spreads to every intake, intent and spec.
+Record what the product is, who it serves, where it is going and which systems it runs on. The other skills read these files, so a mistake here spreads to every intake, intent and spec.
 
 ## Before you start
 
-Open the three files in `context/`: `product-context.md`, `personas.md` and `glossary.md`. If you cannot find them, ask where the team keeps them.
+Open the four files in `context/`: `product-context.md`, `systems.md`, `personas.md` and `glossary.md`. If you cannot find them, ask where the team keeps them.
 
 Then ask the PM these two questions, unless you already know the answers:
 
 - **What already exists?** Strategy documents, research, a product page and a support glossary all save time.
-- **Who can read this repo?** If it is public or widely shared, agree on what to leave out, such as revenue, unannounced plans and contract terms. If the PM is not sure about something, leave it out and list it when you finish.
+- **Who can read this repo?** If it is public or widely shared, agree on what to leave out, such as revenue, unannounced plans, contract terms and the names of internal systems. If the PM is not sure about something, leave it out and list it when you finish.
 
 Source documents often hold customer names and financial details. If the PM wants to put them in the repo folder, use `drafts/`, which git ignores. If they are anywhere else in the repo, tell the PM before anyone commits them.
 
@@ -38,13 +38,14 @@ Read the shared documents first, so that you ask only about what they leave out.
 
    If a goal is too broad to rule anything out, say so and ask for a sharper one.
 3. **Draft the constraints section.** Ask which regulations, contracts, platforms or commitments limit what the team can build.
-4. **Draft the personas.** Cover up to five people, and ask what evidence supports each one. If there is none, write "Assumption, not yet researched" on the evidence line. One persona based on research is worth more than several guesses.
-5. **Draft the glossary.** Collect terms that came up in the interview and could be misread. Ask the PM to confirm each definition.
-6. **Read it back.** Show the PM each draft, and correct it before you save.
+4. **Draft the systems list.** Ask which systems make up the product, which repo each one is in and which team owns it. Write one line for each. If the PM does not know, name the engineering lead as the person to ask. If there is no code yet, leave the table empty.
+5. **Draft the personas.** Cover up to five people, and ask what evidence supports each one. If there is none, write "Assumption, not yet researched" on the evidence line. One persona based on research is worth more than several guesses.
+6. **Draft the glossary.** Collect terms that came up in the interview and could be misread. Ask the PM to confirm each definition.
+7. **Read it back.** Show the PM each draft, and correct it before you save.
 
-If the PM has little time, finish `product-context.md` first. The team needs it before the first intake, and needs the personas before the first intent.
+If the PM has little time, finish `product-context.md` first. The team needs it before the first intake, the personas before the first intent, and the systems list before the first spec.
 
-If the repo covers several products, give each one its own part in `product-context.md`, and share the personas and the glossary.
+If the repo covers several products, give each one its own part in `product-context.md`, and share the other files.
 
 ## When the files already have content
 

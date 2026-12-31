@@ -5,6 +5,7 @@ status: draft             # draft, approved, superseded
 owner:                    # The engineer who is accountable for the build
 approver:
 spec: SPEC-000
+repo:                     # The code repo that this plan changes
 spec_commit:              # The commit SHA of the approved spec
 ---
 
@@ -12,6 +13,7 @@ spec_commit:              # The commit SHA of the approved spec
 
 <!--
 Engineering owns this file and may change its structure. It can live here or in the code repo.
+If the spec touches several code repos, write one plan for each.
 If the implementation moves away from the plan, update the plan in the same commit.
 -->
 
@@ -27,7 +29,7 @@ If the implementation moves away from the plan, update the plan in the same comm
 
 ## Proof
 
-<!-- Every acceptance criterion in the spec needs a row. -->
+<!-- Every acceptance criterion in the spec needs a row. If another plan covers one, name its repo. -->
 
 | Acceptance criterion | Test or check |
 | --- | --- |

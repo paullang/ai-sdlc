@@ -25,6 +25,16 @@ The playbook moves work through `intent.md`, `spec.md` and `plan.md`, and each o
 
 **Skills advise, and checks enforce.** A skill makes the right result likely, and cannot guarantee it. Put every requirement that is not negotiable in a CI check or a hook. There are [examples](engineering-kit/README.md#example-checks) to start from.
 
+## How it differs from the playbook
+
+| Topic | The playbook | This repo | Why |
+| --- | --- | --- | --- |
+| **Where intents live** | Next to the code. A separate repo is for intents that span several code repos. | Always in a separate product repo | One spec can cover several code repos, and people can approve it without access to the code. |
+| **Product knowledge** | Not covered | [`context/`](context/) holds the strategy, customers, personas and systems | Code shows what a product does. It does not show who it is for, or what you chose not to build. |
+| **Existing code** | Assumes one codebase that Claude can read | [`context/systems.md`](context/systems.md) lists the repos, and each spec records which ones it touches | Large products span many repos. |
+
+The cost is that Claude needs the product repo and the code repos open together when it drafts a spec. In Claude Code, start in the product repo and add each code repo with `/add-dir`. If one small team works in one code repo, the playbook's layout is simpler.
+
 ## Getting started
 
 You need [Python](https://www.python.org/downloads/) 3.10 or later. On a Mac, type `python3` instead of `python`.
@@ -135,7 +145,7 @@ The [metric definitions](metrics/definitions.md) explain how to calculate each o
 
 | Folder | Contents |
 | --- | --- |
-| [`context/`](context/) | Product, personas, glossary and the rubric |
+| [`context/`](context/) | Product, systems, personas, glossary and the rubric |
 | [`templates/`](templates/) | Intake, intent, spec, plan, decision record and retro |
 | [`skills/`](skills/) | 5 workflow skills and 16 review skills |
 | [`intents/`](intents/README.md) | One folder for each piece of work, and the rules for IDs |
