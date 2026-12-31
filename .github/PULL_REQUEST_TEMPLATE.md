@@ -21,4 +21,4 @@
 - [ ] **Intake approval:** I used `python scripts/score.py --approve`.
 - [ ] **Intake or rubric:** `backlog.csv` is regenerated and included.
 - [ ] **Spec:** every review that applies has a row in the Considerations section, and at least one acceptance criterion confirms that the instrumentation events fire.
-- [ ] **Skill:** the owner named in the skill has approved the change, and the "Last reviewed" date is updated.
+- [ ] **Skill:** the owner named in the skill has approved the change, the "Last reviewed" date is updated, and I ran `python scripts/sync_skills.py`.

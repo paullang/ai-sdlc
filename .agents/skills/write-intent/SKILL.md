@@ -1,0 +1,41 @@
+---
+name: write-intent
+description: Drafts a product intent (intent.md) from an approved intake and the discovery notes, either as a single intent or as a parent with child intents. Use when an intake has been approved and the PM wants to write, split or update the intent. It does not write requirements or a spec.
+---
+
+# Write an intent
+
+Describe what should change and why, so that people can agree on the direction before anyone writes requirements.
+
+## Before you start
+
+Open `templates/intent.md`, the intake, and the files in `context/`. Ask the PM for the discovery notes and the results of customer validation. If a file is missing, ask where it is. Do not recreate it from memory.
+
+Check that the intake has `status: approved` and that its approval has been merged. If not, stop and tell the PM what is missing.
+
+## Rules
+
+- Use only facts from the intake, the discovery notes and the PM. Mark every gap as an open question.
+- Copy the metric, baseline, target and outcome period from the intake without changing them. If discovery shows that the target is wrong, tell the PM to change the intake first.
+- Describe the outcome, and leave requirements and implementation to the spec and the plan.
+- Include findings that count against the idea. The approver needs them.
+- Keep customer names, recordings and other personal data out of the file. Link to where they are stored.
+
+## Steps
+
+1. **Choose a single intent or a parent.** Use a parent with children when the work needs more than one spec, or when parts of it can ship and prove value separately. Explain your recommendation, and let the PM decide.
+2. **Create the file.** Use the number from the intake. For a single or parent intent, save it as `intent.md` next to the intake. For a child, create a folder that starts with its letter, for example `a-document-upload/intent.md`.
+3. **Draft each section of the template.**
+4. **Link parents and children.** List the child IDs in the parent's `children` field and in its table. Set `parent_id`, `phase` and the parent's `intake` in each child. Give each child the part of the target that it contributes.
+5. **Complete the customer validation section.** State what was shown, how many people saw it, their roles, what they did and what changed as a result. If nobody has validated the prototype, write "Not done yet" and tell the PM that the intent is not ready for approval.
+6. **List the open questions**, with the person who can answer each one.
+
+## When you finish
+
+Leave the status as `draft`. Give the PM a short list of the assumptions you made and the gaps that remain. The approver approves the intent by merging its pull request.
+
+## Ownership
+
+- **Owner:** Product operations lead (placeholder role)
+- **Source of truth:** `<link to the product process>`. Reference the process, and do not copy it here.
+- **Last reviewed:** Not yet reviewed by an owner

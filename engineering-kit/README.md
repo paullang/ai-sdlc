@@ -31,12 +31,13 @@ Skills and checklists only give advice. A rule that must always hold needs a che
 | --- | --- | --- |
 | `secret-scan.yml` | No secrets in the git history, using [gitleaks](https://github.com/gitleaks/gitleaks) | Every repo |
 | `pre-commit-config.yaml` | The same scan on each commit, before anything leaves the machine | Every repo |
-| `product-checks.yml` | Runs the three product repo checks below | The product repo that you created from this template |
+| `product-checks.yml` | Runs the product repo checks below | The product repo that you created from this template |
 
 `product-checks.yml` fails a pull request in these cases:
 
 - A skill has an invalid name or description, or no owner. The script is `lint_skills.py`.
 - `rubric.yaml` refers to a review skill that does not exist. The script is `lint_skills.py`.
+- The copies in `.claude/skills/` and `.agents/skills/` do not match `skills/`.
 - `backlog.csv` does not match the current intakes and rubric.
 - An approval record was changed or removed, or an approved intake has none. The script is `check_approvals.py`.
 

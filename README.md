@@ -31,29 +31,44 @@ You need [Python](https://www.python.org/downloads/) 3.10 or later. On a Mac, ty
 
 1. **Create your repo.** Select **Use this template** on GitHub, then clone your new repo.
 2. **Describe your product.** Fill in the files in [`context/`](context/), and agree on the weights in `rubric.yaml` with the people who approve intakes.
-3. **Install the skills.**
+3. **Set up the tools.** Your repo already includes the skills for coding tools. The scripts need one Python package:
 
    ```
    python -m pip install -r requirements.txt
-   python scripts/sync_skills.py
    ```
+
+   If anyone will work in a Claude chat, [add the plugin](#using-it-with-claude) too.
 
 4. **Add general PM skills.** The skills here cover this workflow and its reviews. For discovery, PRDs and similar work, install a library that you like:
    - [pm-skills](https://github.com/product-on-purpose/pm-skills) (Apache 2.0) is a broad set of product management skills.
    - [OpenSpec](https://github.com/Fission-AI/OpenSpec) (MIT) is optional, for teams that want a living library of specs.
 5. **Assign owners.** Put real teams in [`.github/CODEOWNERS`](.github/CODEOWNERS), and ask each policy owner to replace the starter rules in their review skill.
-6. **Make the checks required.** Two [checks](engineering-kit/README.md#example-checks) run on every pull request: a scan for secrets, and a check of the skills, approvals and backlog. They block a merge only after you require them in the branch protection settings.
+6. **Make the checks required.** Two [checks](engineering-kit/README.md#example-checks) run on every pull request: a scan for secrets, and a check of the skills, their copies, the approvals and the backlog. They block a merge only after you require them in the branch protection settings.
 7. **Try it.** Ask your AI assistant: "Interview me for a new intake."
 
 ## Using it with Claude
 
-**Claude Code** reads the synced skills from `.claude/skills/`. To have them in every project on your machine, run `python scripts/sync_skills.py --user`. Run the sync again after every change to `skills/`.
+Claude finds the skills in a different place for each way of working.
 
-**claude.ai** does not see skills that are installed only in Claude Code. On Team and Enterprise plans, an organization owner [publishes each skill](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization) to the organization after it merges here. PMs then have the same skills in claude.ai. They also need access to the templates and the rubric, for example through a GitHub connector or a project.
+| Where you work | How to get the skills |
+| --- | --- |
+| **Claude Code in this repo**, on your computer or at claude.ai/code | Open the repo. The skills are in `.claude/skills/`. |
+| **Claude Code in your other projects**, on your computer | Run `python scripts/sync_skills.py --user`, and run it again after the skills change |
+| **Chat**, on the web or in the desktop app | Add this repo as a [plugin](https://support.claude.com/en/articles/13837440) |
+
+**To add the plugin to your own account,** open **Customize > Plugins > Add > Add marketplace**, choose to add from a repository, and enter `<owner>/<repo>`. Then add the `ai-sdlc` plugin.
+
+**On Team and Enterprise plans,** an organization owner can [sync the plugin from GitHub](https://support.claude.com/en/articles/13837433) for everyone. Your repo must be private or internal.
+
+A plugin brings only the skills to a chat. Connect the repo through a GitHub connector or a project too, so that Claude can read the templates, the rubric and the approved documents. Someone also has to save the finished file in the repo, so Claude Code is the simpler choice for people who write intents and specs often.
+
+## Changing a skill
+
+Edit the skill in `skills/`, run `python scripts/sync_skills.py`, and commit the updated copies with your change. A check fails the pull request if you forget.
 
 ## Using it with other tools
 
-- **Codex, Cursor and GitHub Copilot** read the synced skills from `.agents/skills/`.
+- **Codex, Cursor and GitHub Copilot** read the skills from `.agents/skills/`.
 - **Any tool that supports it** reads [`AGENTS.md`](AGENTS.md) for the rules of this repo. `CLAUDE.md` only imports that file, so there is one source of truth.
 - **If a tool does not support skills,** ask it to open `skills/<name>/SKILL.md` and follow it. The skills are plain Markdown.
 
