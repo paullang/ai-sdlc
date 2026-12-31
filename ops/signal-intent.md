@@ -20,7 +20,7 @@ incident:                 # INC-000, if there was one
 
 <!--
 Starter template for an intent opened from a production signal. A person or a monitoring agent can draft it.
-Save it as intents/<number>-<short-name>/intent.md. From here on, it follows the same process as any other intent.
+Save it as intents/<number>-<short-name>/intent.md, inside the product's folder if there is one. From here on, it follows the same process as any other intent.
 Do not wait for this file to stop the harm. Follow the runbook first, and use this for the lasting fix.
 -->
 

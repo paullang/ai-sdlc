@@ -9,7 +9,7 @@ This repo holds a product team's intakes, intents, specs and decisions, and the 
 | `context/` | Product, personas, glossary and the prioritization rubric. Read it before you draft anything. |
 | `templates/` | The structure of every document |
 | `skills/` | The canonical skills. Edit them here, and never in `.claude/skills/` or `.agents/skills/`, which are copies. |
-| `intents/` | One folder for each piece of work. `intents/README.md` explains the layout and the IDs. |
+| `intents/` | One folder for each piece of work, grouped by product if there are several. `intents/README.md` explains the layout and the IDs. |
 | `decisions/` | Decision records |
 | `backlog.csv` | The ranked list of open intakes, written by `scripts/score.py` |
 | `metrics/` | Metric definitions |

@@ -39,6 +39,7 @@ Skills and checklists only give advice. A rule that must always hold needs a che
 - `rubric.yaml` refers to a review skill that does not exist. The script is `lint_skills.py`.
 - The copies in `.claude/skills/` and `.agents/skills/` do not match `skills/`.
 - `backlog.csv` does not match the current intakes and rubric.
+- Two pieces of work use the same number. The script is `scripts/score.py`.
 - An approval record was changed or removed, or an approved intake has none. The script is `check_approvals.py`.
 
 Both workflows are already turned on in this repo, and in every repo that you create from it. To use one in another repo, copy the `.yml` file to `.github/workflows/`. To use the commit hook, copy `pre-commit-config.yaml` to the repo root as `.pre-commit-config.yaml`, install [pre-commit](https://pre-commit.com/#install) and run `pre-commit install`.

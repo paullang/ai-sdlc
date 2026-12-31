@@ -24,6 +24,18 @@ intents/
       plan.md
 ```
 
+If you have more than one product, add a folder for each one, and use the same layout inside it:
+
+```
+intents/
+  payments/
+    012-invoice-reminders/
+  onboarding/
+    013-supplier-onboarding/
+```
+
+All products share one number sequence, so that `SPEC-013` means one thing across the company. To give each product its own approver, add its folder to `.github/CODEOWNERS`.
+
 Use a parent intent when the work needs more than one spec. The parent holds the shared problem and outcome. Each child covers one part that can ship on its own.
 
 Engineering may keep `plan.md` in the code repo instead. In that case, link to it from the spec.
@@ -46,6 +58,8 @@ One number follows the work through every stage.
 Acceptance criteria are numbered within a spec. Outside the spec, always write both IDs, for example `SPEC-013A AC-2`.
 
 Take the next free number when you open the pull request. If two pull requests claim the same number, the second one to merge changes its number.
+
+`python scripts/score.py` reports a number that is used twice, and the product checks run it on every pull request. To catch two pull requests that are open at the same time, turn on "Require branches to be up to date before merging" in the branch protection settings.
 
 ## Approval
 
