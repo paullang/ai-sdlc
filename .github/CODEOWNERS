@@ -14,6 +14,10 @@
 # /context/                                 @<your-org>/product-leadership
 # /context/rubric.yaml                      @<your-org>/intake-approvers
 
+# Intents, if you have a folder for each product
+# /intents/payments/                        @<your-org>/payments-product
+# /intents/onboarding/                      @<your-org>/onboarding-product
+
 # Workflow skills
 # /skills/intake-interview/                 @<your-org>/product-operations
 # /skills/write-intent/                     @<your-org>/product-operations

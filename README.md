@@ -60,6 +60,8 @@ Claude finds the skills in a different place for each way of working.
 
 **On Team and Enterprise plans,** an organization owner can [sync the plugin from GitHub](https://support.claude.com/en/articles/13837433) for everyone. Your repo must be private or internal.
 
+**Check who can install the plugin.** Installing it in Claude Code copies the whole repo, including your intents and specs. If some people should not read those, give them a plugin from a separate repo that holds only the skills.
+
 A plugin brings only the skills to a chat. Connect the repo through a GitHub connector or a project too, so that Claude can read the templates, the rubric and the approved documents. Someone also has to save the finished file in the repo, so Claude Code is the simpler choice for people who write intents and specs often.
 
 ## Changing a skill
@@ -85,6 +87,18 @@ Intakes store attribute values, and the script calculates the scores. Changing t
 **Any pull request that changes `context/rubric.yaml` must include the regenerated `backlog.csv`.** Increase the `version` in the rubric when the scoring changes, run `python scripts/score.py`, and commit both files. Reviewers can then see how the change affects the ranking, and not only the weights.
 
 Regenerate `backlog.csv` when you add, change or approve an intake too. If two pull requests conflict in that file, run the script again and do not merge it by hand.
+
+## One product or many
+
+Start with one repo. Split it only when you have a reason to.
+
+| Your situation | Suggested setup |
+| --- | --- |
+| **One product or team** | Use this repo as it is. |
+| **Several products** | Add [a folder for each product](intents/README.md#folder-layout) in `intents/`. Everyone shares the skills, the rubric and one number sequence, so leadership can compare work across products. |
+| **Some plans must stay private from the rest of the company, or business units need different rubrics** | Give each group its own repo, because GitHub controls who can read a repo but not a single folder. Keep one repo as the source of the skills, and copy its `skills/` folder to the others when it changes. Then run `python scripts/sync_skills.py` in each one. |
+
+In every setup, give the skills one overall owner who keeps them consistent, and give each review skill to the team that owns the policy. [`.github/CODEOWNERS`](.github/CODEOWNERS) is laid out this way.
 
 ## Where to keep things
 

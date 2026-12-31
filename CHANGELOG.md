@@ -6,6 +6,18 @@ This file lists the changes that matter to teams using the template. Versions fo
 - **Minor:** new or changed skills or templates.
 - **Major:** changes to the template structure or the IDs that existing documents would have to follow.
 
+## v0.3.0 (2026-12-30)
+
+### Added
+
+- `intents/` can have a folder for each product. The README suggests a setup for one product, for several products and for plans that must stay private.
+- `scripts/score.py` reports a number that two pieces of work use, and does not update `backlog.csv` until it is fixed. The product checks therefore fail too.
+- The README warns that installing the plugin in Claude Code copies the whole repo, including intents and specs.
+
+### Changed
+
+- `intake-interview` saves an intake in the product's folder, if there is one.
+
 ## v0.2.0 (2026-12-30)
 
 ### Added

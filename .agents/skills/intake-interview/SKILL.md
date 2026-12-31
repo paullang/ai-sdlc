@@ -42,7 +42,7 @@ If you cannot find them, ask where the team keeps them, or ask the submitter to 
 
 1. Work in `drafts/<short-name>/intake.md`. Keep the template's `id` and `status` for now. The folder shows that it is a draft.
 2. Check it with `python scripts/score.py <path to the file>`, and settle each problem with the submitter. If you cannot run scripts, check each field against the rubric yourself, and say that the script has not been run.
-3. When the check passes, take the next free number, set the `id`, and move the file to `intents/<number>-<short-name>/intake.md`.
+3. When the check passes, take the next free number, set the `id`, and move the file to `intents/<number>-<short-name>/intake.md`. If `intents/` has a folder for each product, put it in the folder for this product. All products share one number sequence.
 4. Run `python scripts/score.py` to update `backlog.csv`, and include it in the same pull request.
 5. Tell the submitter the score, and explain that it is a recommendation. The approver makes the decision.
 

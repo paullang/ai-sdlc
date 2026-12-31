@@ -1,7 +1,8 @@
 """Score intakes against the prioritization rubric in context/rubric.yaml.
 
 Usage:
-    python scripts/score.py                      rank every open intake in backlog.csv
+    python scripts/score.py                      rank every open intake in backlog.csv,
+                                                 and check that no number is used twice
     python scripts/score.py <intake.md>          check and score one intake
     python scripts/score.py --approve <intake.md>
                                                  approve an intake and record its score
@@ -47,6 +48,7 @@ CLOSED_STATUSES = ("approved", "declined")
 APPROVAL_FIELDS = ("score_at_approval", "rubric_version_at_approval")
 
 MAX_POINTS = 10
+WORK_ID = re.compile(r"^id:[ \t]*[\"']?(?:INTAKE|INTENT)-([0-9]+)([A-Z]?)\b", re.MULTILINE)
 PERIOD = re.compile(r"[1-9][0-9]* (day|week|month)s?")
 CONSIDERATION_VALUES = ("yes", "no", "unknown")
 PLACEHOLDERS = {"", "tbd", "todo", "tbc", "n/a", "na", "none", "unknown", "?"}
@@ -258,6 +260,29 @@ def score_one(path: Path, rubric: dict) -> int:
     return 0
 
 
+def find_duplicate_numbers() -> list[str]:
+    """Return a message for each number that more than one piece of work uses.
+
+    An intake and its intent share a number and a folder. The same number in two folders
+    means that two pieces of work claim it, even if one of them is closed.
+    """
+    folders: dict[tuple[int, str], set[str]] = {}
+    for name in ("intake.md", "intent.md"):
+        for path in INTENTS.rglob(name):
+            match = WORK_ID.search(read_text(path))
+            if match:
+                key = (int(match.group(1)), match.group(2))
+                folders.setdefault(key, set()).add(path.parent.relative_to(ROOT).as_posix())
+
+    next_free = max((number for number, _ in folders), default=0) + 1
+    return [
+        f"The number {number:03d}{letter} is used in {' and '.join(sorted(used_in))}. "
+        f"Keep it for the one that was approved first. The next free number is {next_free:03d}."
+        for (number, letter), used_in in sorted(folders.items())
+        if len(used_in) > 1
+    ]
+
+
 def write_backlog(rubric: dict) -> int:
     rows = []
     complete = True
@@ -286,6 +311,10 @@ def write_backlog(rubric: dict) -> int:
                 "file_path": relative.as_posix(),
             }
         )
+
+    for duplicate in find_duplicate_numbers():
+        print(f"{duplicate}\n", file=sys.stderr)
+        complete = False
 
     if not complete:
         # A ranking with intakes missing would mislead the people who review it.
