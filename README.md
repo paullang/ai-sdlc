@@ -62,11 +62,13 @@ Claude finds the skills in a different place for each way of working.
 
 | Where you work | How to get the skills |
 | --- | --- |
-| **Claude Code in this repo**, on your computer or at claude.ai/code | Open the repo. The skills are in `.claude/skills/`. |
+| **Claude Code in this repo**, on your computer or at claude.ai/code | Open the repo. The skills are in `.claude/skills/`, and you get changes when you pull. |
 | **Claude Code in your other projects**, on your computer | Run `python scripts/sync_skills.py --user`, and run it again after the skills change |
-| **Chat**, on the web or in the desktop app | Add this repo as a [plugin](https://support.claude.com/en/articles/13837440) |
+| **Chat**, on the web or in the desktop app | Add your own repo as a [plugin](https://support.claude.com/en/articles/13837440) |
 
-**To add the plugin to your own account,** open **Customize > Plugins > Add > Add marketplace**, choose to add from a repository, and enter `<owner>/<repo>`. Then add the `ai-sdlc` plugin.
+**Use your own repo, not `ai-sdlc`,** so that people get the rules that your policy owners wrote. If you use `--user`, those personal copies [replace a repo's own skills](https://code.claude.com/docs/en/skills) with the same names in every project, and they do not update themselves. Skip it if people work mostly in the product repo.
+
+**To add the plugin to your own account,** open **Customize > Plugins > Add > Add marketplace**, choose to add from a repository, and enter `<owner>/<repo>`. Then add the `ai-sdlc` plugin. Updates can take a while to arrive, so check for them there if a change matters right away.
 
 **On Team and Enterprise plans,** an organization owner can [sync the plugin from GitHub](https://support.claude.com/en/articles/13837433) for everyone. Your repo must be private or internal.
 
@@ -77,6 +79,38 @@ A plugin brings only the skills to a chat. Connect the repo through a GitHub con
 ## Changing a skill
 
 Edit the skill in `skills/`, run `python scripts/sync_skills.py`, and commit the updated copies with your change. A check fails the pull request if you forget.
+
+## Getting updates from ai-sdlc
+
+A repo made from a template is not connected to it. Link yours once, and each later update becomes an ordinary merge that keeps your own changes. You can also ask your AI assistant to follow these steps.
+
+**Link it once,** before your first update. Replace `v0.4.0` with the version at the top of the `CHANGELOG.md` in your repo. This step changes no files.
+
+```
+git remote add template https://github.com/paullang/ai-sdlc.git
+git fetch template --tags
+git switch -c update-template
+git merge -s ours --allow-unrelated-histories -m "Link to ai-sdlc" v0.4.0
+```
+
+**For each update,** fetch the new version and merge it. For the first one, stay on the branch from the step above. After that, start a new branch from `main`.
+
+```
+git fetch template --tags
+git merge v0.5.0
+python scripts/sync_skills.py
+python scripts/score.py
+```
+
+- **If git reports a conflict,** you and the template changed the same lines. Keep your version in `context/`, and keep your policy owners' rules in `skills/`. Then run the two scripts, and commit.
+- **If the conflict is in `.claude/skills/` or `.agents/skills/`,** do not fix it by hand, because those are copies. Settle any conflict in `skills/` first, then rebuild them:
+
+  ```
+  git checkout --ours -- .claude/skills .agents/skills
+  python scripts/sync_skills.py --force
+  ```
+
+- **Merge the pull request with "Create a merge commit".** Squashing or rebasing removes the link.
 
 ## Using it with other tools
 

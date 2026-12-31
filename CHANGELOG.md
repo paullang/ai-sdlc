@@ -6,6 +6,11 @@ This file lists the changes that matter to teams using the template. Versions fo
 - **Minor:** new or changed skills or templates.
 - **Major:** changes to the template structure or the IDs that existing documents would have to follow.
 
+## v0.4.1 (2026-12-31)
+
+- The README explains how to bring a new version of the template into a repo that was made from it.
+- The README recommends that teams get their skills from their own repo, and warns that `--user` copies replace a repo's own skills.
+
 ## v0.4.0 (2026-12-31)
 
 ### Added
