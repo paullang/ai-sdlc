@@ -1,28 +1,38 @@
 # Changelog
 
-This file lists the changes that matter to teams using the template. Versions follow [Semantic Versioning](https://semver.org/).
+This file lists the changes that matter to teams using the template. Versions follow [Semantic Versioning](https://semver.org/):
 
-## Unreleased
+- **Patch:** wording fixes.
+- **Minor:** new or changed skills or templates.
+- **Major:** changes to the template structure or the IDs that existing documents would have to follow.
 
-### Added
+## v0.1.0 (2026-12-30)
 
-- The secret scan and the product checks now run on every pull request in this repo.
-- A full README with the process at a glance, setup steps, storage tiers, tracker linking and metrics.
-- `AGENTS.md` with instructions for any AI assistant, and a `CLAUDE.md` that imports it.
-- A pull request template, and a `CODEOWNERS` file with a placeholder owner for each skill.
-- `ops/`: templates for instrumentation, outcome reviews, signal intents, incidents and runbooks.
-- `engineering-kit/`: starter files that engineering can copy into a code repo, including agent instructions, a review checklist, a pull request template and a testing convention.
-- Example CI checks for secrets, valid skills, an up-to-date `backlog.csv` and unchanged approval records.
+This is the first release.
+
+### Templates and records
+
+- Templates for intakes, intents, specs, plans, decision records and retrospectives, in `templates/`.
+- One ID number that follows each piece of work from intake to plan, with permanent numbers for acceptance criteria.
+- Starter files for product context, personas and a glossary, in `context/`.
+- Metric definitions, in `metrics/`.
+- Templates for instrumentation, outcome reviews, signal intents, incidents and runbooks, in `ops/`.
+
+### Skills
+
 - Four workflow skills: `intake-interview`, `write-intent`, `write-spec` and `review-considerations`.
-- Sixteen review skills, all named with the prefix `review-`, each with a short set of starter rules for a policy owner to maintain.
-- `context/rubric.yaml` maps each unscored attribute to the review skills it triggers, and `score.py <intake.md>` lists the reviews that a spec needs.
-- `score.py` with no arguments scores every open intake against the current rubric, and writes the ranking to `backlog.csv`.
-- `score.py --approve` sets an intake to approved, and records `score_at_approval` and `rubric_version_at_approval`. It refuses to change them once they are set.
-- The README explains that a pull request changing `context/rubric.yaml` must include the regenerated `backlog.csv`.
+- Sixteen review skills, all named with the prefix `review-`. Each has a short set of starter rules for a policy owner to maintain.
+- `scripts/sync_skills.py` copies the skills to where AI tools look for them, in a repo or in your user account.
 
-### Changed
+### Prioritization
 
-- `write-spec` accepts a signal intent, and takes the success metric from it instead of from the intake.
-- `context/rubric.yaml` must have a `version` that is a whole number. Increase it with every change to the scoring.
-- The intake status `accepted` is now `approved`, to match intents and specs.
-- `score.py` always uses `context/rubric.yaml`. The `--rubric` option is gone, so that every recorded score comes from the shared rubric.
+- `context/rubric.yaml` holds the scoring weights and a version number. It also maps each unscored attribute to the reviews that it triggers.
+- `scripts/score.py` checks and scores one intake and lists the reviews that its spec needs. With no arguments, it ranks every open intake in `backlog.csv`.
+- `scripts/score.py --approve` approves an intake, and records its score and the rubric version. It refuses to change them once they are set.
+
+### Checks and starter files
+
+- Two GitHub Actions workflows run on every pull request. One searches the git history for secrets. The other checks that the skills are valid, that approval records are unchanged and that `backlog.csv` is up to date.
+- `engineering-kit/` has starter files to copy into a code repo: agent instructions, a review checklist, a pull request template, a testing convention and example checks.
+- `AGENTS.md` and `CLAUDE.md` give instructions to AI assistants that work in this repo.
+- A pull request template, and a `CODEOWNERS` file with a placeholder owner for each skill.
