@@ -1,6 +1,8 @@
 # Personas
 
-This file is a stub. Add one section for each persona. Three to five personas are usually enough.
+This file is a stub. The `write-context` skill can help you to fill it in.
+
+Add one section for each persona. Up to five personas are usually enough.
 
 Base each persona on research, and link to the evidence. Do not store customer names or other personal data here.
 

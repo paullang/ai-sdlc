@@ -23,6 +23,7 @@ Intake, then intent, then spec, then plan. Each stage starts only after the file
 
 | To do this | Use this skill |
 | --- | --- |
+| Fill in or update the files in `context/` | `write-context` |
 | Turn a request into an intake | `intake-interview` |
 | Draft an intent from an approved intake | `write-intent` |
 | Draft a spec from an approved intent | `write-spec` |

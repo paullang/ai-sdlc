@@ -19,6 +19,7 @@
     "review-security",
     "review-third-party",
     "review-ux",
+    "write-context",
     "write-intent",
     "write-spec"
   ]

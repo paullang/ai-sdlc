@@ -17,6 +17,8 @@ Open these files in the product repo:
 
 If you cannot find them, ask where the team keeps them, or ask the submitter to share them. Do not recreate them from memory.
 
+If the Strategy section of `product-context.md` is still empty, say that strategic alignment cannot be judged yet, and suggest that the PM runs `write-context` first.
+
 ## Rules
 
 - **Do not finish without a business case and a measurable outcome.** Save a draft instead, as described under "If something is missing".

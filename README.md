@@ -30,7 +30,7 @@ The playbook moves work through `intent.md`, `spec.md` and `plan.md`, and each o
 You need [Python](https://www.python.org/downloads/) 3.10 or later. On a Mac, type `python3` instead of `python`.
 
 1. **Create your product repo.** Select **Use this template** on GitHub, then clone your new repo. Keep it separate from your source code, and give it a name that shows the difference. For example, `sdlc-invoicing` holds the intakes, intents and specs, and `invoicing` holds the code.
-2. **Describe your product.** Fill in the files in [`context/`](context/), and agree on the weights in `rubric.yaml` with the people who approve intakes.
+2. **Describe your product.** Ask your AI assistant: "Help me write the context for this product." The `write-context` skill interviews you, reads any documents you share and fills in the files in [`context/`](context/). Then agree on the weights in `rubric.yaml` with the people who approve intakes.
 3. **Set up the tools.** Your repo already includes the skills for coding tools. The scripts need one Python package:
 
    ```
@@ -137,7 +137,7 @@ The [metric definitions](metrics/definitions.md) explain how to calculate each o
 | --- | --- |
 | [`context/`](context/) | Product, personas, glossary and the rubric |
 | [`templates/`](templates/) | Intake, intent, spec, plan, decision record and retro |
-| [`skills/`](skills/) | 4 workflow skills and 16 review skills |
+| [`skills/`](skills/) | 5 workflow skills and 16 review skills |
 | [`intents/`](intents/README.md) | One folder for each piece of work, and the rules for IDs |
 | [`decisions/`](decisions/README.md) | Decision records |
 | [`metrics/`](metrics/definitions.md) | Metric definitions |

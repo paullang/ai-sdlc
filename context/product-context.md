@@ -1,6 +1,8 @@
 # Product context
 
-This file is a stub. Fill it in once, keep it to about a page, and update it when the strategy changes. The skills read it before they draft anything.
+This file is a stub. The `write-context` skill can help you to fill it in.
+
+Keep this file to about a page, and update it when the strategy changes. The skills read it before they draft anything.
 
 ## Product
 

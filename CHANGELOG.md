@@ -6,6 +6,16 @@ This file lists the changes that matter to teams using the template. Versions fo
 - **Minor:** new or changed skills or templates.
 - **Major:** changes to the template structure or the IDs that existing documents would have to follow.
 
+## v0.4.0 (2026-12-31)
+
+### Added
+
+- `write-context` interviews the PM, reads the documents they share, and fills in or updates the files in `context/`.
+
+### Changed
+
+- `intake-interview` suggests `write-context` when the strategy is still empty.
+
 ## v0.3.1 (2026-12-31)
 
 - The README explains that the product repo is separate from the source code, and suggests how to name the two.
