@@ -8,7 +8,7 @@ This repo holds a product team's intakes, intents, specs and decisions, and the 
 | --- | --- |
 | `context/` | Product, personas, glossary and the prioritization rubric. Read it before you draft anything. |
 | `templates/` | The structure of every document |
-| `skills/` | The canonical skills. Edit them here, and never in `.claude/skills/` or `.agents/skills/`. |
+| `skills/` | The canonical skills. Edit them here, and never in `.claude/skills/` or `.agents/skills/`, which are copies. |
 | `intents/` | One folder for each piece of work. `intents/README.md` explains the layout and the IDs. |
 | `decisions/` | Decision records |
 | `backlog.csv` | The ranked list of open intakes, written by `scripts/score.py` |
@@ -49,6 +49,8 @@ If your tool does not load skills on its own, open `skills/<name>/SKILL.md` and 
 | Update `backlog.csv` | `python scripts/score.py` |
 | Approve an intake, when the approver asks for it | `python scripts/score.py --approve <intake.md>` |
 | Copy the skills to where AI tools look for them | `python scripts/sync_skills.py` |
+
+After any change to `skills/`, run `python scripts/sync_skills.py` and commit the updated copies in the same pull request.
 
 Update `backlog.csv` in the same pull request as any change to an intake or to `context/rubric.yaml`.
 

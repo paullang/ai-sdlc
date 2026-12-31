@@ -1,0 +1,25 @@
+{
+  "installed_by": "ai-sdlc scripts/sync_skills.py",
+  "skills": [
+    "intake-interview",
+    "review-analytics-instrumentation",
+    "review-architecture",
+    "review-brand",
+    "review-compliance",
+    "review-considerations",
+    "review-cost",
+    "review-credit-risk",
+    "review-dependent-teams",
+    "review-fraud-risk",
+    "review-legal",
+    "review-model-risk",
+    "review-operational-readiness",
+    "review-performance",
+    "review-privacy",
+    "review-security",
+    "review-third-party",
+    "review-ux",
+    "write-intent",
+    "write-spec"
+  ]
+}

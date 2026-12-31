@@ -1,0 +1,3 @@
+# Copies made by scripts/sync_skills.py. GitHub collapses them in pull requests.
+.claude/skills/** linguist-generated
+.agents/skills/** linguist-generated

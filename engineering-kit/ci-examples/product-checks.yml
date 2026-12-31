@@ -23,6 +23,13 @@ jobs:
       - name: Skills are valid
         run: python engineering-kit/ci-examples/lint_skills.py
 
+      - name: Copies of the skills are up to date
+        if: always()
+        run: |
+          python scripts/sync_skills.py
+          git add --intent-to-add -- .claude/skills .agents/skills
+          git diff --exit-code -- .claude/skills .agents/skills
+
       - name: Approval records are unchanged
         if: always()
         run: python engineering-kit/ci-examples/check_approvals.py --base "origin/$GITHUB_BASE_REF"

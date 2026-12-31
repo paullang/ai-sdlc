@@ -6,6 +6,17 @@ This file lists the changes that matter to teams using the template. Versions fo
 - **Minor:** new or changed skills or templates.
 - **Major:** changes to the template structure or the IDs that existing documents would have to follow.
 
+## v0.2.0 (2026-12-30)
+
+### Added
+
+- The repo is now a Claude plugin, so people can use the skills in a Claude chat.
+- Product checks fail a pull request when the copies of the skills do not match `skills/`.
+
+### Changed
+
+- The copies of the skills in `.claude/skills/` and `.agents/skills/` are now committed, so that tools which work from a clone of the repo can find them. After you change a skill, run `python scripts/sync_skills.py` and commit the copies.
+
 ## v0.1.0 (2026-12-30)
 
 This is the first release.
