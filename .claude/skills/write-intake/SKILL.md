@@ -27,6 +27,7 @@ Then ask for the request: a form entry, a ticket, a message or a draft. If there
 
 - **Do not finish without a business case and a measurable outcome.** Save a draft instead, as described under "If something is missing".
 - Do not invent numbers, evidence or customer quotes. If you help to work out an estimate, show the calculation and label it as an estimate.
+- Record each gap as an open question in the section that it affects, with the person who can answer it.
 - Keep what the requester reported separate from what the PM adds. Do not ask again for anything that the request already answers.
 - Do not write the current score in the intake. Leave `score_at_approval` and `rubric_version_at_approval` blank.
 - Do not approve the intake. The approver does that.
@@ -36,7 +37,7 @@ Then ask for the request: a form entry, a ticket, a message or a draft. If there
 
 Ask the PM one or two questions at a time.
 
-1. **Read the request and fill in what you can.** Set `requested_by` to the role or team with the problem, `source` to the link to the request, and `submitter` to the PM. Ask for any of these that you do not know, and for the approver. Record a proposed solution as an idea, and not as a decision.
+1. **Read the request and fill in what you can.** Set `requested_by` to the role or team with the problem, `source` to the link to the request, and `submitter` to the PM. Ask for any of these that you do not know, and for the approver. Copy the requester's original message into "In the requester's words" without rewriting it, apart from replacing customer names and personal data with [removed]. Record a proposed solution as an idea, and not as a decision.
 2. **Check the problem.** If the request describes only a solution, ask what problem it solves and who has that problem.
 3. **Build the business case.** Use the requester's figures to estimate what the problem costs, what solving it is worth, and what happens if nobody does anything. Point out figures that do not fit together. If the request contains several changes, suggest which one comes first.
 4. **Define the measurable outcome.** Suggest one metric and say what it would miss, then let the PM choose. Fill in all four fields:
@@ -52,7 +53,7 @@ Ask the PM one or two questions at a time.
 
 1. Work in `drafts/<short-name>/intake.md`. Keep the template's `id` and `status` for now. The folder shows that it is a draft, even though the status says `submitted`.
 2. Check it with `python scripts/score.py <path to the file>`, and settle each problem with the PM. If you cannot run scripts, check each field against the rubric yourself, and say that the script has not been run.
-3. When the check passes, take the next free number, set the `id` and `submitted_on`, and move the file to `intents/<number>-<short-name>/intake.md`. If `intents/` has a folder for each product, put it in the folder for this product. All products share one number sequence.
+3. When the check passes and the PM is ready to open the pull request, take the next free number, set the `id` and `submitted_on`, and move the file to `intents/<number>-<short-name>/intake.md`. If `intents/` has a folder for each product, put it in the folder for this product. All products share one number sequence.
 4. Run `python scripts/score.py` to update `backlog.csv`, and include it in the same pull request.
 5. Tell the PM the score, and explain that it is a recommendation. The approver makes the decision.
 

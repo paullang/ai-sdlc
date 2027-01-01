@@ -29,11 +29,12 @@ The playbook moves work through `intent.md`, `spec.md` and `plan.md`, and each o
 
 | Topic | The playbook | This repo | Why |
 | --- | --- | --- | --- |
+| **Who starts an intent** | The person with the idea writes it with Claude | They submit a request, and the PM writes the intake and then the intent. Their original words are kept in the intake and quoted in the intent. | A team with many requests has to compare them before it spends time on discovery. |
 | **Where intents live** | Next to the code. A separate repo is for intents that span several code repos. | Always in a separate product repo | One spec can cover several code repos, and people can approve it without access to the code. |
 | **Product knowledge** | Not covered | [`context/`](context/) holds the strategy, customers, personas and systems | Code shows what a product does. It does not show who it is for, or what you chose not to build. |
 | **Existing code** | Assumes one codebase that Claude can read | [`context/systems.md`](context/systems.md) lists the repos, and each spec records which ones it touches | Large products span many repos. |
 
-The cost is that Claude needs the product repo and the code repos open together when it drafts a spec. In Claude Code, start in the product repo and add each code repo with `/add-dir`. If one small team works in one code repo, the playbook's layout is simpler.
+These choices have costs. The intake adds a document and an approval before the intent, which a small team may not need. Claude also needs the product repo and the code repos open together when it drafts a spec. In Claude Code, start in the product repo and add each code repo with `/add-dir`. If one small team works in one code repo, the playbook's layout is simpler.
 
 ## Getting started
 

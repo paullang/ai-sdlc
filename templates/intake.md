@@ -48,6 +48,10 @@ It will not produce a score until the business case and the measurable outcome a
 Do not write the score in this file. Current scores are in backlog.csv.
 -->
 
+## In the requester's words
+
+<!-- Copy the original message from the request without rewriting it. Replace customer names and personal data with [removed]. Write "None" if the idea is the PM's own. -->
+
 ## Problem
 
 <!-- Who has the problem, and what happens today? Describe the problem, not a solution. -->

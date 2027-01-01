@@ -16,6 +16,7 @@ This skill needs no other files, so it also works in a chat.
 - Accept "I don't know" the first time. Note who might know, and move on.
 - Do not ask about anything they have already told you.
 - Do not analyze or challenge the request. Record concerns for the product team under "Notes for the product team".
+- Keep their own words. The team that builds the solution may never meet them.
 - Do not invent numbers. Record theirs as they gave them, and mark guesses as guesses.
 - Leave out customer names, card numbers and other personal data. Say where to find them instead.
 - Do not promise that the request will be approved, or when.
@@ -28,7 +29,8 @@ This skill needs no other files, so it also works in a chat.
    - **Who:** which people or teams does it affect?
    - **Size:** how often does it happen, or how much time or money does it take? A rough figure is fine.
    - **Today:** how do they deal with it now?
-   - **If nothing changes:** what happens, and is there a date that matters?
+   - **If nothing changes:** what happens?
+   - **Deadline:** is there a date that matters?
 3. **Follow up once when an answer is vague.** For "it takes hours", ask about how many hours a week. Then move on.
 4. **Stop early.** Five questions is the limit, not the goal. If gaps remain after five, list them under "Not known yet" and finish. Asking where to send the request does not count.
 5. **Show the request** in the format below, as text they can copy, and correct anything they disagree with. Save a file only if they ask for one.
@@ -43,6 +45,9 @@ A request is complete when each item in the list has an answer, or says who migh
 
 - **From:** <role and team>
 - **Date:** <YYYY-MM-DD>
+
+## In their words
+<The message in which they first explained it, copied exactly. Replace customer names and personal data with [removed].>
 
 ## Problem
 <What happens today, who it affects, and how they deal with it now>

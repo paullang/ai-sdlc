@@ -12,6 +12,8 @@ This file lists the changes that matter to teams using the template. Versions fo
 
 - `submit-product-request` interviews anyone in the company and writes a short request for the product team. It asks only what the person would know, and needs no files from the repo.
 - The intake template has `requested_by` and `source` fields, so that an intake links back to the request.
+- The requester's own words are kept in the intake and quoted in the intent. `write-intent` also lists anything from the request that the intent leaves out.
+- The README explains how the start of the process differs from the playbook.
 
 ### Changed
 

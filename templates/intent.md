@@ -2,6 +2,7 @@
 id: INTENT-000            # Add a letter for a child, for example INTENT-012A
 title:
 status: draft             # draft, approved, rejected, superseded
+requested_by:             # Copy from the intake
 owner:                    # The PM who is accountable for the outcome
 approver:                 # The person whose merge approves this file
 intake: INTAKE-000        # A child uses the parent's intake
@@ -19,7 +20,7 @@ Keep it to one or two pages. Delete these comments as you fill in each section.
 
 ## Problem
 
-<!-- Who has the problem, how often does it happen, and what does it cost them? Link to the evidence. -->
+<!-- Start with a short quote from "In the requester's words" in the intake. Then explain who has the problem, how often it happens and what it costs them. Link to the evidence. -->
 
 ## Proposed outcome
 
@@ -47,7 +48,7 @@ Keep names, recordings and other personal data outside git, and link to them.
 
 ## Out of scope
 
-<!-- What might a reader expect to find here that you have decided to leave out? -->
+<!-- What did the requester ask for, or what might a reader expect, that this intent leaves out or reduces? Give the reason for each. -->
 
 ## Child intents
 
