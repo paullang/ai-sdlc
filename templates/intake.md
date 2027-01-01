@@ -2,7 +2,9 @@
 id: INTAKE-000
 title:
 status: submitted         # submitted, parked, approved, declined. Submitted and parked are open.
-submitter:
+requested_by:             # The role or team that has the problem
+source:                   # Link to the request, if there is one
+submitter:                # The PM who writes this intake and answers for it
 approver:
 submitted_on:             # YYYY-MM-DD
 

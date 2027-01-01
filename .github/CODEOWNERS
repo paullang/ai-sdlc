@@ -19,7 +19,8 @@
 # /intents/onboarding/                      @<your-org>/onboarding-product
 
 # Workflow skills
-# /skills/intake-interview/                 @<your-org>/product-operations
+# /skills/submit-request/                   @<your-org>/product-operations
+# /skills/write-intake/                     @<your-org>/product-operations
 # /skills/write-context/                    @<your-org>/product-operations
 # /skills/write-intent/                     @<your-org>/product-operations
 # /skills/write-spec/                       @<your-org>/product-operations

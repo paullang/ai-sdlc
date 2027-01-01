@@ -8,7 +8,7 @@ The playbook moves work through `intent.md`, `spec.md` and `plan.md`, and each o
 
 | Stage | Playbook baseline | Extension in this repo | Claude | Other tools |
 | --- | --- | --- | --- | --- |
-| **Intake** | An idea, a ticket or an alert starts an intent | A [gate](templates/intake.md) that requires a business case and a measurable outcome | `intake-interview` | Same skill |
+| **Intake** | An idea, a ticket or an alert starts an intent | A short interview for anyone with a request, then a [gate](templates/intake.md) that requires a business case and a measurable outcome | `submit-request`, `write-intake` | Same skills |
 | **Prioritization** | Not a separate step | A [rubric](context/rubric.yaml) scored in code, and a ranked [backlog](backlog.csv) | `score.py` | Same script |
 | **Discovery** | AI synthesizes pain points from the sources | Personas and context that every skill reads | PM skills you install | Same skills |
 | **Design** | Combined with requirements in one session | A prototype before the spec | Prototype with Claude | Any design tool |
@@ -54,7 +54,7 @@ You need [Python](https://www.python.org/downloads/) 3.10 or later. On a Mac, ty
    - [OpenSpec](https://github.com/Fission-AI/OpenSpec) (MIT) is optional, for teams that want a living library of specs.
 5. **Assign owners.** Put real teams in [`.github/CODEOWNERS`](.github/CODEOWNERS), and ask each policy owner to replace the starter rules in their review skill.
 6. **Make the checks required.** Two [checks](engineering-kit/README.md#example-checks) run on every pull request: a scan for secrets, and a check of the skills, their copies, the approvals and the backlog. They block a merge only after you require them in the branch protection settings.
-7. **Try it.** Ask your AI assistant: "Interview me for a new intake."
+7. **Try it.** Ask your AI assistant: "I have a request for the product team." Then ask it to turn the request into an intake.
 
 ## Using it with Claude
 
@@ -75,6 +75,18 @@ Claude finds the skills in a different place for each way of working.
 **Check who can install the plugin.** Installing it in Claude Code copies the whole repo, including your intents and specs. If some people should not read those, give them a plugin from a separate repo that holds only the skills.
 
 A plugin brings only the skills to a chat. Connect the repo through a GitHub connector or a project too, so that Claude can read the templates, the rubric and the approved documents. Someone also has to save the finished file in the repo, so Claude Code is the simpler choice for people who write intents and specs often.
+
+## Taking requests from the rest of the company
+
+Intake has two steps, because the people who have a problem are often not the people who can build a business case.
+
+| | `submit-request` | `write-intake` |
+| --- | --- | --- |
+| **For** | Anyone with a problem or an idea | The PM |
+| **Covers** | The problem, its size, today's workaround and any deadline | The business case, the target, the rubric answers and the reviews that apply |
+| **Result** | A one-page request in the tool your team uses, such as a form, a ticket queue or a channel | An intake in this repo that links back to the request |
+
+`submit-request` needs no files from this repo, so people can use it in a Claude chat. Add the link to your request tool under "Where requests go" in the skill.
 
 ## Changing a skill
 
@@ -181,7 +193,7 @@ The [metric definitions](metrics/definitions.md) explain how to calculate each o
 | --- | --- |
 | [`context/`](context/) | Product, systems, personas, glossary and the rubric |
 | [`templates/`](templates/) | Intake, intent, spec, plan, decision record and retro |
-| [`skills/`](skills/) | 5 workflow skills and 16 review skills |
+| [`skills/`](skills/) | 6 workflow skills and 16 review skills |
 | [`intents/`](intents/README.md) | One folder for each piece of work, and the rules for IDs |
 | [`decisions/`](decisions/README.md) | Decision records |
 | [`metrics/`](metrics/definitions.md) | Metric definitions |
