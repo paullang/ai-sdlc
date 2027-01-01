@@ -2,7 +2,9 @@
 id: INTAKE-000
 title:
 status: submitted         # submitted, parked, approved, declined. Submitted and parked are open.
-submitter:
+requested_by:             # The role or team that has the problem
+source:                   # Link to the request, if there is one
+submitter:                # The PM who writes this intake and answers for it
 approver:
 submitted_on:             # YYYY-MM-DD
 
@@ -45,6 +47,10 @@ Run "python scripts/score.py <path to this file>" to check and score the intake.
 It will not produce a score until the business case and the measurable outcome are filled in.
 Do not write the score in this file. Current scores are in backlog.csv.
 -->
+
+## In the requester's words
+
+<!-- Copy the original message from the request without rewriting it. Replace customer names and personal data with [removed]. Write "None" if the idea is the PM's own. -->
 
 ## Problem
 
