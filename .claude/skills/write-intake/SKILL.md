@@ -1,6 +1,6 @@
 ---
 name: write-intake
-description: Helps a PM to turn a request into a complete intake with a business case, a measurable outcome and the answers that the rubric needs. Use when the PM wants to log a new idea, take a submitted request further or finish a draft intake. For someone outside the product team, use submit-request instead. It does not finish without a business case and a measurable outcome.
+description: Helps a PM to turn a request into a complete intake with a business case, a measurable outcome and the answers that the rubric needs. Use when the PM wants to log a new idea, take a submitted request further or finish a draft intake. For someone outside the product team, use submit-product-request instead. It does not finish without a business case and a measurable outcome.
 ---
 
 # Write an intake
@@ -9,7 +9,7 @@ Turn a request into a complete intake that an approver can compare with other wo
 
 ## Before you start
 
-If the person is not on the product team, use `submit-request` instead. It asks only what they would know.
+If the person is not on the product team, use `submit-product-request` instead. It asks only what they would know.
 
 Open these files in the product repo:
 

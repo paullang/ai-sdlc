@@ -11,7 +11,7 @@ Describe what should change and why, so that people can agree on the direction b
 
 Open `templates/intent.md`, the intake, and the files in `context/`. Ask the PM for the discovery notes and the results of customer validation. If a file is missing, ask where it is. Do not recreate it from memory.
 
-If there is no intake because the idea is new, do not start here. Use `submit-request` for someone outside the product team, or `write-intake` for a PM.
+If there is no intake because the idea is new, do not start here. Use `submit-product-request` for someone outside the product team, or `write-intake` for a PM.
 
 Check that the intake has `status: approved` and that its approval has been merged. If not, stop and tell the PM what is missing.
 

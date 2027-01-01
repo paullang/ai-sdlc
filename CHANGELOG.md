@@ -10,13 +10,13 @@ This file lists the changes that matter to teams using the template. Versions fo
 
 ### Added
 
-- `submit-request` interviews anyone in the company and writes a short request for the product team. It asks only what the person would know, and needs no files from the repo.
+- `submit-product-request` interviews anyone in the company and writes a short request for the product team. It asks only what the person would know, and needs no files from the repo.
 - The intake template has `requested_by` and `source` fields, so that an intake links back to the request.
 
 ### Changed
 
 - `intake-interview` is now `write-intake`, and is for the PM. It starts from a request, suggests answers that the facts support, and groups open questions by the person who can answer them.
-- `write-intent` points a new idea to `submit-request` or `write-intake`.
+- `write-intent` points a new idea to `submit-product-request` or `write-intake`.
 
 ## v0.4.1 (2026-12-31)
 

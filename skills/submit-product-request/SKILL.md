@@ -1,5 +1,5 @@
 ---
-name: submit-request
+name: submit-product-request
 description: Interviews anyone in the company who has a problem, an idea or a feature request, and writes a short request for the product team. Use when someone outside the product team wants to ask for something, suggest an improvement or report a recurring problem. It takes a few minutes and needs no product knowledge. The product team uses write-intake to take it further.
 ---
 
