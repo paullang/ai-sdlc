@@ -93,8 +93,8 @@ The approver often decides in a meeting, an email or a chat, and the PM records 
 2. Fill in the Decision section, including who recorded it. For each condition, ask the PM who can answer it, and write that role next to it. If nobody is named yet, write "No owner yet" and tell the PM.
 3. If it was approved, run `python scripts/score.py --approve <path to intake.md>`. If it was parked or declined, set the `status`. Then run `python scripts/score.py`, and ask the PM before you commit and push the change to the pull request.
 4. Tell the PM that the decision takes effect when the pull request is merged. The PM can merge it on the approver's behalf, because the Decision section shows who decided.
-5. If the request is in a queue that you can update, write a short comment with the decision and the reason in plain words. Show it to the PM, and ask in one question whether to post it and set the status to "Approved", "Parked" or "Declined". Do this after the pull request is merged, so that the requester does not hear about a decision that is not final.
-6. If there are conditions, offer to write one short message for each person who has to meet one. The PM sends them.
+5. If the request is in a queue that you can update, write a short comment to the requester, as "you", with the decision and the reason in plain words. Show it to the PM, and ask in one question whether to post it and set the status to "Approved", "Parked" or "Declined". Do this after the pull request is merged, so that the requester does not hear about a decision that is not final.
+6. If there are conditions, offer to write one short message for each person who has to meet one, with three questions at most. Put the question that could stop the work first. The PM sends them.
 
 ## Ownership
 
