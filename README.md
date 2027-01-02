@@ -54,8 +54,9 @@ You need [Python](https://www.python.org/downloads/) 3.10 or later. On a Mac, ty
    - [pm-skills](https://github.com/product-on-purpose/pm-skills) (Apache 2.0) is a broad set of product management skills.
    - [OpenSpec](https://github.com/Fission-AI/OpenSpec) (MIT) is optional, for teams that want a living library of specs.
 5. **Assign owners.** Put real teams in [`.github/CODEOWNERS`](.github/CODEOWNERS), and ask each policy owner to replace the starter rules in their review skill.
-6. **Make the checks required.** Two [checks](engineering-kit/README.md#example-checks) run on every pull request: a scan for secrets, and a check of the skills, their copies, the approvals and the backlog. They block a merge only after you require them in the branch protection settings.
-7. **Try it.** Ask your AI assistant: "I have a request for the product team." Then ask it to turn the request into an intake.
+6. **Choose where requests go.** Coworkers can then send you requests without access to this repo. See [Taking requests](#taking-requests-from-the-rest-of-the-company).
+7. **Make the checks required.** Two [checks](engineering-kit/README.md#example-checks) run on every pull request: a scan for secrets, and a check of the skills, their copies, the approvals and the backlog. They block a merge only after you require them in the branch protection settings.
+8. **Try it.** Ask your AI assistant: "I have a request for the product team." Then ask it to turn the request into an intake.
 
 ## Using it with Claude
 
@@ -87,7 +88,16 @@ Intake has two steps, because the people who have a problem are often not the pe
 | **Covers** | The problem, its size, today's workaround and any deadline | The business case, the target, the rubric answers and the reviews that apply |
 | **Result** | A one-page request in the tool your team uses, such as a form, a ticket queue or a channel | An intake in this repo that links back to the request |
 
-`submit-product-request` needs no files from this repo, so people can use it in a Claude chat. Add the link to your request tool under "Where requests go" in the skill.
+`submit-product-request` needs no files from this repo, so people can use it in a Claude chat. They never need access to git.
+
+**Choose where requests go,** and fill it in once under "Where requests go" in the skill. People are not asked.
+
+| Setup | What the person does | What you need |
+| --- | --- | --- |
+| **A queue that Claude can write to** | Says yes, and the request is in your queue | A tool with a Claude connector, such as Airtable, Asana, Linear, Notion or Slack. Each person connects their own account. |
+| **A link** | Opens your form or ticket page, and pastes the request | Any form or ticket tool |
+
+In a table, these columns are enough: title, from, date, request, status and a link to the intake. `write-intake` lists the new requests for the PM, and can update the status afterward. Use the statuses New, In review, Approved, Parked and Declined, and set the last three when the approver decides, because requesters may not have access to this repo.
 
 ## Changing a skill
 

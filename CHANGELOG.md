@@ -6,6 +6,13 @@ This file lists the changes that matter to teams using the template. Versions fo
 - **Minor:** new or changed skills or templates.
 - **Major:** changes to the template structure or the IDs that existing documents would have to follow.
 
+## v0.6.0 (2027-01-01)
+
+### Changed
+
+- `submit-product-request` shows the request as a formatted message, and no longer asks people where to send it.
+- The product team sets a queue once, such as an Airtable table. `submit-product-request` adds the request to it after the person says yes, and `write-intake` lists the new requests for the PM.
+
 ## v0.5.0 (2026-12-31)
 
 ### Added
