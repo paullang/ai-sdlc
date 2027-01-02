@@ -40,7 +40,7 @@ These choices have costs. The intake adds a document and an approval before the 
 
 You need [Python](https://www.python.org/downloads/) 3.10 or later. On a Mac, type `python3` instead of `python`.
 
-1. **Create your product repo.** Select **Use this template** on GitHub, then clone your new repo. Keep it separate from your source code, and give it a name that shows the difference. For example, `sdlc-invoicing` holds the intakes, intents and specs, and `invoicing` holds the code.
+1. **Create your product repo.** Select **Use this template** on GitHub, then clone your new repo. Keep it separate from your source code, and give it a name that shows the difference. If you do not use GitHub.com, see [Using another git platform](#using-another-git-platform). For example, `sdlc-invoicing` holds the intakes, intents and specs, and `invoicing` holds the code.
 2. **Describe your product.** Ask your AI assistant: "Help me write the context for this product." The `write-context` skill interviews you, reads any documents you share and fills in the files in [`context/`](context/). Then agree on the weights in `rubric.yaml` with the people who approve intakes.
 3. **Set up the tools.** Your repo already includes the skills for coding tools. The scripts need one Python package:
 
@@ -94,8 +94,10 @@ Intake has two steps, because the people who have a problem are often not the pe
 
 | Setup | What the person does | What you need |
 | --- | --- | --- |
-| **A queue that Claude can write to** | Says yes, and the request is in your queue | A tool with a Claude connector, such as Airtable, Asana, Linear, Notion or Slack. Each person connects their own account. |
+| **A queue that Claude can write to** | Says yes, and the request is in your queue | A tool that Claude can connect to, such as Airtable, Asana, Linear, Notion or Slack, or the issues or work items in your git platform. Each person connects their own account. |
 | **A link** | Opens your form or ticket page, and pastes the request | Any form or ticket tool |
+
+**Check who can see the queue.** Anyone can read the issues in a public repo.
 
 In a table, these columns are enough: title, from, date, request, status and a link to the intake. `write-intake` lists the new requests for the PM, and can update the status afterward. Use the statuses New, In review, Approved, Parked and Declined, and set the last three when the approver decides, because requesters may not have access to this repo.
 
@@ -140,6 +142,39 @@ python scripts/score.py
 - **Codex, Cursor and GitHub Copilot** read the skills from `.agents/skills/`.
 - **Any tool that supports it** reads [`AGENTS.md`](AGENTS.md) for the rules of this repo. `CLAUDE.md` only imports that file, so there is one source of truth.
 - **If a tool does not support skills,** ask it to open `skills/<name>/SKILL.md` and follow it. The skills are plain Markdown.
+
+## Using another git platform
+
+The documents, the skills and the Python scripts work with any git host. The checks, the code owners and the template button are set up for GitHub.com. This table shows what to use instead. It comes from each platform's documentation in January 2027, and has not been tested on these platforms.
+
+| | Azure DevOps | GitLab | Bitbucket Cloud |
+| --- | --- | --- | --- |
+| **Create your repo from this one** | [Import repository](https://learn.microsoft.com/en-us/azure/devops/repos/git/import-git-repository) | [Repository by URL](https://docs.gitlab.com/user/project/import/repo_by_url/) | [Import repository](https://support.atlassian.com/bitbucket-cloud/docs/import-a-repository/) |
+| **Approvers for each folder** | The [Automatically included reviewers](https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies) policy, set to Required | [`.gitlab/CODEOWNERS`](https://docs.gitlab.com/user/project/codeowners/), on Premium or Ultimate | [`.bitbucket/CODEOWNERS`](https://support.atlassian.com/bitbucket-cloud/docs/set-up-and-use-code-owners/), which suggests reviewers |
+| **Make the checks required** | The Build validation policy, set to Required | The "Pipelines must succeed" setting | [Merge checks](https://support.atlassian.com/bitbucket-cloud/docs/suggest-or-require-checks-before-a-merge/), which block a merge only on Premium |
+| **Pull request template** | [`.azuredevops/pull_request_template.md`](https://learn.microsoft.com/en-us/azure/devops/repos/git/pull-request-templates) | A file in [`.gitlab/merge_request_templates/`](https://docs.gitlab.com/user/project/description_templates/) | The default description, in the repository settings |
+| **Keep the link to this template** | Basic merge (no fast-forward) | [Merge commit](https://docs.gitlab.com/user/project/merge_requests/methods/), without squashing | [Merge commit](https://support.atlassian.com/bitbucket-cloud/docs/merge-a-pull-request/) |
+| **Queue for requests** | Azure Boards work items | GitLab issues | Your tracker, such as Jira |
+
+**Make your copy private** when you import it. An imported repo keeps this repo's history, so skip "Link it once" when you [get updates](#getting-updates-from-ai-sdlc).
+
+**To run the product checks,** use these commands in your pipeline for each pull request. Fetch the full git history first, and stop at the first command that fails.
+
+```
+python -m pip install -r requirements.txt
+python engineering-kit/ci-examples/lint_skills.py
+python engineering-kit/ci-examples/check_approvals.py --base origin/main
+python scripts/sync_skills.py
+python scripts/score.py
+git add --intent-to-add -- .claude/skills .agents/skills
+git diff --exit-code -- .claude/skills .agents/skills backlog.csv
+```
+
+Add a secret scan too, with [gitleaks](https://github.com/gitleaks/gitleaks) or the scanner that your platform provides.
+
+**On GitHub Enterprise Server,** the setup is the same as on GitHub.com. Ask your administrator whether workflows can use [`actions/setup-python`](https://docs.github.com/en/enterprise-server@latest/admin/managing-github-actions-for-your-enterprise/managing-access-to-actions-from-githubcom/about-using-actions-in-your-enterprise) and the gitleaks container image.
+
+**Claude supports some hosts more than others.** Claude Code on your computer works with a clone from any host. Claude.ai/code opens repos [on GitHub.com](https://code.claude.com/docs/en/claude-code-on-the-web), and on GitHub Enterprise Server with a Team or Enterprise plan. An organization owner can sync the plugin [from GitHub or GitLab](https://support.claude.com/en/articles/13837433), or upload it as a ZIP file.
 
 ## Prioritization
 

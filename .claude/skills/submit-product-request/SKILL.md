@@ -56,12 +56,12 @@ Use a short title that names the problem, then the person's role and team, and t
 
 The product team fills in these two lines once:
 
-- **Queue:** `<the tool and the exact place in it, such as a table, project or channel>`
+- **Queue:** `<the tool and the exact place in it, such as an Airtable table, a Jira project or the issues in a repo>`
 - **Link:** `<a page where people can submit a request themselves>`
 
 Never ask the person where requests go, and never choose a place yourself. Use the first of these that applies:
 
-1. **The queue is filled in, and you have a tool that can add to it.** When you show the request, ask in the same message, "Shall I send this to the product team?" After a yes, add the title, who it is from, the date and the full request, with the status "New". Then give them the link to it.
+1. **The queue is filled in, and you have a tool that can add to it.** When you show the request, ask in the same message, "Shall I send this to the product team?" After a yes, add the title, who it is from, the date and the full request, with the status "New". If the tool has no status field, use a label. Then give them the link to it.
 2. **The link is filled in.** Give them the link, and tell them to copy the request into it.
 3. **Neither is filled in.** Say that the product team has not set up a place for requests yet, and suggest that they send it to the product manager they usually work with.
 

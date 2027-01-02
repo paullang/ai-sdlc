@@ -21,7 +21,7 @@ If you cannot find them, ask where the team keeps them. Do not recreate them fro
 
 If the Strategy section of `product-context.md` is still empty, say that strategic alignment cannot be judged yet, and suggest that the PM runs `write-context` first.
 
-Then find the request. If `submit-product-request` names a queue under "Where requests go" and you have a tool that can read it, list the new requests and ask the PM which one to take. Otherwise, ask the PM for it: a form entry, a ticket, a message or a draft. If there is none, because the idea is the PM's own, interview the PM about the problem first.
+Then find the request. If `submit-product-request` names a queue under "Where requests go" and you have a tool that can read it, list the requests with the status or label "New" and ask the PM which one to take. Otherwise, ask the PM for it: a form entry, a ticket, a message or a draft. If there is none, because the idea is the PM's own, interview the PM about the problem first.
 
 ## Rules
 

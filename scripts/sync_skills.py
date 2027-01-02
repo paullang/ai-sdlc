@@ -66,7 +66,10 @@ def read_manifest(destination: Path) -> set[str]:
 
 def write_manifest(destination: Path, names: set[str]) -> None:
     content = {"installed_by": "ai-sdlc scripts/sync_skills.py", "skills": sorted(names)}
-    (destination / MANIFEST).write_text(json.dumps(content, indent=2) + "\n", encoding="utf-8")
+    # The same line endings on every system, so that git does not report a change on Windows.
+    (destination / MANIFEST).write_text(
+        json.dumps(content, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
 
 
 def check_destination(destination: Path, skills: list[str], installed: set[str], force: bool) -> None:

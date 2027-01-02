@@ -8,10 +8,18 @@ This file lists the changes that matter to teams using the template. Versions fo
 
 ## v0.6.0 (2027-01-01)
 
+### Added
+
+- A README guide for Azure DevOps, GitLab, Bitbucket and GitHub Enterprise Server.
+
 ### Changed
 
 - `submit-product-request` shows the request as a formatted message, and no longer asks people where to send it.
-- The product team sets a queue once, such as an Airtable table. `submit-product-request` adds the request to it after the person says yes, and `write-intake` lists the new requests for the PM.
+- The product team sets a queue once, such as an Airtable table or the issues in their git platform. `submit-product-request` adds the request to it after the person says yes, and `write-intake` lists the new requests for the PM.
+
+### Fixed
+
+- `sync_skills.py` no longer causes a false change on Windows when git does not convert line endings.
 
 ## v0.5.0 (2026-12-31)
 
