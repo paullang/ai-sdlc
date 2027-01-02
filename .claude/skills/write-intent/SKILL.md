@@ -13,12 +13,12 @@ Open `templates/intent.md`, the intake, and the files in `context/`. Ask the PM 
 
 If there is no intake because the idea is new, do not start here. Use `submit-product-request` for someone outside the product team, or `write-intake` for a PM.
 
-Check that the intake has `status: approved` and that its approval has been merged. If not, stop and tell the PM what is missing.
+Check that the intake has `status: approved` and that its approval has been merged. If not, stop and tell the PM what is missing. If its Decision section has conditions, check that each one is met, and tell the PM about any that are not.
 
 ## Rules
 
 - Use only facts from the intake, the discovery notes and the PM. Mark every gap as an open question.
-- Copy the metric, baseline, target and outcome period from the intake without changing them. If discovery shows that the target is wrong, tell the PM to change the intake first.
+- Copy the metric, baseline, target, outcome period and any supporting measures from the intake without changing them. If discovery shows that the target is wrong, tell the PM to change the intake first.
 - Describe the outcome, and leave requirements and implementation to the spec and the plan. You may name the approach that discovery tested, as an assumption and not as a requirement.
 - Include findings that count against the idea. The approver needs them.
 - Keep customer names, recordings and other personal data out of the file. Link to where they are stored.
@@ -35,7 +35,7 @@ Check that the intake has `status: approved` and that its approval has been merg
 
 ## When you finish
 
-Leave the status as `draft`. Give the PM a short list of the assumptions you made and the gaps that remain. The approver approves the intent by merging its pull request.
+Leave the status as `draft`. Give the PM a short list of the assumptions you made and the gaps that remain. When the approver decides, fill in the Decision section and set the status. If the PM records the decision for them, ask for a link to where they decided. The decision takes effect when the pull request is merged.
 
 ## Ownership
 

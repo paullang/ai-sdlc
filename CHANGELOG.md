@@ -6,6 +6,22 @@ This file lists the changes that matter to teams using the template. Versions fo
 - **Minor:** new or changed skills or templates.
 - **Major:** changes to the template structure or the IDs that existing documents would have to follow.
 
+## v0.7.0 (2027-01-01)
+
+### Added
+
+- The intake, intent and spec templates have a Decision section. A PM can record a decision for an approver who never opens the repo, with a link to where they decided.
+- The intake template has a table for supporting measures, which the intent and the spec carry forward.
+- `write-intake` can share one draft on its own branch. A check fails any pull request that contains a file in `drafts/`.
+- The README explains how to share the request skill with coworkers.
+
+### Changed
+
+- `write-intake` marks a request as "In review" and assigns it when the PM picks it up. It asks the PM only what a PM would know, tests a metric before it recommends one, and asks other people only for what blocks the intake.
+- `write-intake` writes a short message for the approver, and records the decision afterward.
+- `submit-product-request` asks about every topic before it asks more about size, and does not fill gaps with its own reasoning.
+- `write-intent` checks the conditions that came with the intake's approval.
+
 ## v0.6.0 (2027-01-01)
 
 ### Added

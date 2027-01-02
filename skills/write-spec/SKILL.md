@@ -20,7 +20,7 @@ A signal intent has an `affected_spec` field, because a production signal opened
 - Describe behavior. Leave the design of the code to engineering, and keep file names, classes and database tables out of the requirements.
 - Read code, but never change it.
 - Trace every requirement to the intent. If a new idea comes up, ask the PM whether it belongs here or in a new intake.
-- Copy the success metric, baseline, target and outcome period from the intake without changing them.
+- Copy the success metric, baseline, target, outcome period and any supporting measures from the intake without changing them.
 - Do not guess the answer to an open question. Carry it forward with an owner and a date. If nobody has agreed on a date, write "Date not set" and tell the PM.
 
 ## Rules for acceptance criteria IDs
@@ -49,11 +49,11 @@ A signal intent has an `affected_spec` field, because a production signal opened
 - Every requirement has at least one acceptance criterion.
 - Every ID is unique.
 - At least one criterion covers instrumentation.
-- The success metric, baseline, target and outcome period match the intake.
+- The success metric, baseline, target, outcome period and supporting measures match the intake.
 - Every review that applies has a row in the Considerations section.
 - Every affected system names the commit that was read, or has an open question.
 
-Leave the status as `draft`. Tell the PM which reviews are still open, and which owners they need to talk to. The approver approves the spec by merging its pull request.
+Leave the status as `draft`. Tell the PM which reviews are still open, and which owners they need to talk to. When the approver decides, fill in the Decision section and set the status. If the PM records the decision for them, ask for a link to where they decided. The decision takes effect when the pull request is merged.
 
 ## Ownership
 

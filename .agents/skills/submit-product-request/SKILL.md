@@ -17,6 +17,8 @@ This skill needs no other files, so it also works in a chat.
 - Do not ask about anything they have already told you.
 - Do not analyze or challenge the request. Record concerns for the product team under "Notes for the product team".
 - Keep their own words. The team that builds the solution may never meet them.
+- Do not fill a gap with your own reasoning. If they did not say who is affected or what happens today, ask, or list it under "Not known yet".
+- Do not mention the queue, tools or connections. Check quietly whether you can send the request.
 - Do not invent numbers. Record theirs as they gave them, and mark guesses as guesses. If you calculate a figure from theirs, say so.
 - Leave out customer names, card numbers and other personal data. Say where to find them instead.
 - Do not promise that the request will be approved, or when.
@@ -24,14 +26,14 @@ This skill needs no other files, so it also works in a chat.
 ## Steps
 
 1. **Let them explain first.** If they have not done so already, ask what is going on and what they would like to change. Take any numbers, tables or documents that they offer.
-2. **Fill the gaps.** Check what they said against this list, and ask only about what is missing. Cover each missing item once before you ask a second question about any of them, so that Size does not use up the questions:
+2. **Fill the gaps.** Check what they said against this list, and ask only about what is missing, in this order. Ask one question about each missing item. Go back for a second question about an item only after you have asked about all of them:
    - **Problem:** what goes wrong or takes too long? If they describe only a solution, ask what it would fix.
    - **Who:** which people or teams does it affect?
-   - **Size:** how often does it happen, or how much time or money does it take? A rough figure is fine.
    - **Today:** how do they deal with it now?
+   - **Size:** how often does it happen, or how much time or money does it take? A rough figure is fine. How many people, how long and how late are all questions about size.
    - **If nothing changes:** what happens?
    - **Deadline:** is there a date that matters?
-3. **Follow up once when an answer is vague.** For "it takes hours", ask about how many hours a week. Then move on. This counts as one of the questions.
+3. **Follow up once when an answer is too vague to use.** For "it takes hours", ask about how many hours a week. Then move on. This counts as one of the questions. If it leaves no room for the last item, list that item under "Not known yet".
 4. **Stop early.** Five questions is the limit, not the goal. If gaps remain after five, list them under "Not known yet" and finish.
 5. **Show the request** in the format below, and correct anything they disagree with. Save a file only if they ask for one.
 6. **Send it to the product team.** See "Where requests go".

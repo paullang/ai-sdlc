@@ -1,4 +1,5 @@
-# PM work in progress. Move a file into intents/ or decisions/ when it is ready to share.
+# Unfinished work and private source documents. Move a file into intents/ or decisions/ when it is ready.
+# write-intake can share one draft on its own branch. See intents/README.md.
 drafts/
 
 # Personal tool settings and secrets

@@ -70,7 +70,7 @@ A skill gives advice. The named owner makes the decision.
 
 ## Measurement
 
-<!-- Copy the success metric from the intake without changing it. If the target has to change, change the intake first and get it approved. -->
+<!-- Copy the success metric from the intake without changing it, and add a row for each supporting measure. If the target has to change, change the intake first and get it approved. -->
 
 **Success metric**
 
@@ -103,3 +103,18 @@ A skill gives advice. The named owner makes the decision.
 | # | Question | Answer, or owner and due date |
 | --- | --- | --- |
 | Q-1 | | |
+
+## Decision
+
+<!--
+Fill this in when the approver decides. They can merge the pull request themselves, or someone can record the decision for them.
+If someone else records it, the link is required.
+-->
+
+- **Decision:**
+- **Decided by:** <!-- the approver's role -->
+- **Date:** <!-- YYYY-MM-DD -->
+- **Reason:**
+- **Conditions:** <!-- What must be true before the next stage, and any limit, such as "discovery only". Write "None" if there are none. -->
+- **Recorded by:** <!-- "The approver", or the role of the person who recorded it -->
+- **Where they decided:** <!-- Link to the email, message or meeting notes -->

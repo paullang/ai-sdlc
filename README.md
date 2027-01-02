@@ -30,7 +30,7 @@ The playbook moves work through `intent.md`, `spec.md` and `plan.md`, and each o
 | Topic | The playbook | This repo | Why |
 | --- | --- | --- | --- |
 | **Who starts an intent** | The person with the idea writes it with Claude | They submit a request, and the PM writes the intake and then the intent. Their original words are kept in the intake and quoted in the intent. | A team with many requests has to compare them before it spends time on discovery. |
-| **Where intents live** | Next to the code. A separate repo is for intents that span several code repos. | Always in a separate product repo | One spec can cover several code repos, and people can approve it without access to the code. |
+| **Where intents live** | Next to the code. A separate repo is for intents that span several code repos. | Always in a separate product repo | One spec can cover several code repos, and people can approve it without access to the code. Approvers who never open this repo can [decide elsewhere](intents/README.md#approval), and the PM records it. |
 | **Product knowledge** | Not covered | [`context/`](context/) holds the strategy, customers, personas and systems | Code shows what a product does. It does not show who it is for, or what you chose not to build. |
 | **Existing code** | Assumes one codebase that Claude can read | [`context/systems.md`](context/systems.md) lists the repos, and each spec records which ones it touches | Large products span many repos. |
 
@@ -99,7 +99,30 @@ Intake has two steps, because the people who have a problem are often not the pe
 
 **Check who can see the queue.** Anyone can read the issues in a public repo.
 
-In a table, these columns are enough: title, from, date, request, status and a link to the intake. `write-intake` lists the new requests for the PM, and can update the status afterward. Use the statuses New, In review, Approved, Parked and Declined, and set the last three when the approver decides, because requesters may not have access to this repo.
+In a table, these columns are enough: title, from, date, request, status, assigned to and a link to the intake. Create these statuses when you set up the queue, or ask your AI assistant to do it. Use labels if your tool has no status field.
+
+| Status | When it is set | What it tells the requester |
+| --- | --- | --- |
+| **New** | The request is sent | Nobody has looked at it yet |
+| **In review** | A PM picks it up in `write-intake`, which also assigns it to them | Someone has it |
+| **Approved, Parked or Declined** | The decision is recorded and merged | The decision, with a short reason |
+
+### Sharing the request skill with coworkers
+
+Set up the queue first, and send one request yourself to check that it arrives. Then choose how each group gets the skill:
+
+| What they use | How to share it |
+| --- | --- |
+| **Claude** | Put only `submit-product-request` in a small plugin, and have an organization owner [add it for everyone](https://support.claude.com/en/articles/13837433). A plugin made from this repo would give them a copy of your intents and specs too. |
+| **Another AI tool** | Paste the text of [`SKILL.md`](skills/submit-product-request/SKILL.md), without the block between the `---` lines, into the instructions of a shared assistant. We have tried it only with Claude, so test it first. |
+| **No AI tool** | Make a form with the questions listed in the skill, and send its entries to the same queue. |
+
+- **Keep one source.** This repo holds the real version of the questions. Name someone who updates the other copies when it changes.
+- **Plan for people who cannot reach the queue.** Everyone who sends a request from an AI tool needs access to the queue. Without it, the skill gives them your link, so fill in both lines.
+- **Keep the announcement short.** For example: "Do you have a problem or an idea for the product team? Ask Claude: 'I have a request for the product team.' It takes about five minutes, and you do not need a solution."
+- **Close the loop.** People stop sending requests when nothing comes back, so update the status and give the reason when a request is parked or declined.
+
+A clear request is not a proven one. The PM still checks the facts in `write-intake`.
 
 ## Changing a skill
 
@@ -184,7 +207,7 @@ Intakes store attribute values, and the script calculates the scores. Changing t
 | --- | --- |
 | `python scripts/score.py` | Scores every open intake (submitted or parked) and writes the ranking to `backlog.csv` |
 | `python scripts/score.py <intake.md>` | Checks and scores one intake, lists the reviews that its spec will need, and does not change any file |
-| `python scripts/score.py --approve <intake.md>` | Sets the status to approved, and records the score and the rubric version. The script never changes that record afterward. |
+| `python scripts/score.py --approve <intake.md>` | After the approver decides, sets the status to approved, and records the score and the rubric version. The script never changes that record afterward. |
 
 **Any pull request that changes `context/rubric.yaml` must include the regenerated `backlog.csv`.** Increase the `version` in the rubric when the scoring changes, run `python scripts/score.py`, and commit both files. Reviewers can then see how the change affects the ranking, and not only the weights.
 
@@ -206,7 +229,7 @@ In every setup, give the skills one overall owner who keeps them consistent, and
 
 | Tier | What belongs there | Where |
 | --- | --- | --- |
-| **Drafts** | Unfinished work and rough notes | `drafts/`, which git ignores |
+| **Drafts** | Unfinished work and rough notes | `drafts/`, which git ignores. You can [share one draft](intents/README.md#drafts) on its own branch. |
 | **Product artifacts** | Intakes, intents, specs, plans and decisions | This repo |
 | **Sensitive data** | Customer names, recordings, contracts and personal data | Your approved system. Keep only a link here. |
 
