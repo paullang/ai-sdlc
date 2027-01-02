@@ -18,7 +18,7 @@ This file lists the changes that matter to teams using the template. Versions fo
 ### Changed
 
 - `write-intake` marks a request as "In review" and assigns it when the PM picks it up. It asks the PM only what a PM would know, tests a metric before it recommends one, and asks other people only for what blocks the intake.
-- `write-intake` writes a short message for the approver, and records the decision afterward.
+- `write-intake` writes a short message for the approver, and records the decision afterward, with an owner for each condition.
 - `submit-product-request` asks about every topic before it asks more about size, and does not fill gaps with its own reasoning.
 - `write-intent` checks the conditions that came with the intake's approval.
 

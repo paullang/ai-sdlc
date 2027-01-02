@@ -115,7 +115,7 @@ Set up the queue first, and send one request yourself to check that it arrives. 
 | --- | --- |
 | **Claude** | Put only `submit-product-request` in a small plugin, and have an organization owner [add it for everyone](https://support.claude.com/en/articles/13837433). A plugin made from this repo would give them a copy of your intents and specs too. |
 | **Another AI tool** | Paste the text of [`SKILL.md`](skills/submit-product-request/SKILL.md), without the block between the `---` lines, into the instructions of a shared assistant. We have tried it only with Claude, so test it first. |
-| **No AI tool** | Make a form with the questions listed in the skill, and send its entries to the same queue. |
+| **No AI tool** | Make a form with the questions listed in the skill, and send its entries to the same queue. We have not tried this yet, so send a test entry first. |
 
 - **Keep one source.** This repo holds the real version of the questions. Name someone who updates the other copies when it changes.
 - **Plan for people who cannot reach the queue.** Everyone who sends a request from an AI tool needs access to the queue. Without it, the skill gives them your link, so fill in both lines.

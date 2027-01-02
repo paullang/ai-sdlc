@@ -115,6 +115,6 @@ If someone else records it, the link is required.
 - **Decided by:** <!-- the approver's role -->
 - **Date:** <!-- YYYY-MM-DD -->
 - **Reason:**
-- **Conditions:** <!-- What must be true before the next stage, and any limit, such as "discovery only". Write "None" if there are none. -->
+- **Conditions:** <!-- What must be true before the next stage, and any limit, such as "discovery only". Name who can answer each one. Write "None" if there are none. -->
 - **Recorded by:** <!-- "The approver", or the role of the person who recorded it -->
 - **Where they decided:** <!-- Link to the email, message or meeting notes -->

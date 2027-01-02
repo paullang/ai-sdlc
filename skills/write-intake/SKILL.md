@@ -90,10 +90,11 @@ Leave the file in `drafts/`, and do not submit it or give a score. Never fill a 
 The approver often decides in a meeting, an email or a chat, and the PM records it here.
 
 1. Ask who decided, when, what they decided and why, and for a link to where they said it. If the approver is not the person talking to you, do not record the decision without that link.
-2. Fill in the Decision section. Include any conditions, and who recorded it.
+2. Fill in the Decision section, including who recorded it. For each condition, ask the PM who can answer it, and write that role next to it. If nobody is named yet, write "No owner yet" and tell the PM.
 3. If it was approved, run `python scripts/score.py --approve <path to intake.md>`. If it was parked or declined, set the `status`. Then run `python scripts/score.py`, and ask the PM before you commit and push the change to the pull request.
 4. Tell the PM that the decision takes effect when the pull request is merged. The PM can merge it on the approver's behalf, because the Decision section shows who decided.
 5. If the request is in a queue that you can update, write a short comment with the decision and the reason in plain words. Show it to the PM, and ask in one question whether to post it and set the status to "Approved", "Parked" or "Declined". Do this after the pull request is merged, so that the requester does not hear about a decision that is not final.
+6. If there are conditions, offer to write one short message for each person who has to meet one. The PM sends them.
 
 ## Ownership
 
