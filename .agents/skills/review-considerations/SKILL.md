@@ -25,7 +25,7 @@ If you cannot run the script, or it reports a problem with an older intake, work
 1. Include every review under `always_review`.
 2. For each attribute under `considerations` that the intake answers with yes, unknown or nothing at all, include the reviews it lists.
 
-Then compare the list with the draft spec. If the spec shows something that the intake missed, such as personal data, add that review and ask the PM to correct the intake. If the intake is already approved, its approver approves the correction, and the approval fields stay as they are. If an attribute is still unknown, ask the PM to settle it.
+Then compare the list with the draft spec. If the spec shows something that the intake missed, such as personal data, add that review and ask the PM to correct the intake. If the intake is already approved, its approver approves the correction, and the approval fields stay as they are. If an attribute is still unknown, or was marked yes only because it was likely, ask the PM to settle it now that the solution is known.
 
 ## Step 2: Run each review
 

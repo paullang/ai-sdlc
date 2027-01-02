@@ -64,6 +64,14 @@ Do not write the score in this file. Current scores are in backlog.csv.
 
 <!-- Explain the numbers in the frontmatter. How is the metric measured, where does the baseline come from, and why is the target realistic? -->
 
+**Supporting measures**
+
+<!-- One or two other numbers that matter, such as speed or quality. The intent and the spec carry them forward. Delete this table if there are none. -->
+
+| Measure | Today | Target | Where the numbers come from |
+| --- | --- | --- | --- |
+| | | | |
+
 ## Evidence
 
 <!-- Link to research, data, support cases or requests. Keep customer names and personal data outside git. -->
@@ -74,4 +82,16 @@ Do not write the score in this file. Current scores are in backlog.csv.
 
 ## Decision
 
-<!-- The approver fills this in: approved, parked or declined, with the reason. Explain any decision that differs from the score. -->
+<!--
+Fill this in when the approver decides. They can merge the pull request themselves, or someone can record the decision for them.
+If someone else records it, the link is required.
+Write approved, parked or declined. Explain any decision that differs from the score.
+-->
+
+- **Decision:**
+- **Decided by:** <!-- the approver's role -->
+- **Date:** <!-- YYYY-MM-DD -->
+- **Reason:**
+- **Conditions:** <!-- What must be true before the next stage, and any limit, such as "discovery only". Name who can answer each one. Write "None" if there are none. -->
+- **Recorded by:** <!-- "The approver", or the role of the person who recorded it -->
+- **Where they decided:** <!-- Link to the email, message or meeting notes -->

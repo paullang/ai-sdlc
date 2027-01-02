@@ -4,7 +4,7 @@ title:
 status: draft             # draft, approved, rejected, superseded
 requested_by:             # Copy from the intake
 owner:                    # The PM who is accountable for the outcome
-approver:                 # The person whose merge approves this file
+approver:                 # The person who decides
 intake: INTAKE-000        # A child uses the parent's intake
 parent_id:                # Children only
 children: []              # Parents only, for example [INTENT-012A, INTENT-012B]
@@ -24,7 +24,7 @@ Keep it to one or two pages. Delete these comments as you fill in each section.
 
 ## Proposed outcome
 
-<!-- What will be true when this is done? Restate the metric, baseline and target from the intake. A child states the part of the target that it contributes. -->
+<!-- What will be true when this is done? Restate the metric, baseline and target from the intake, and any supporting measures. A child states the part of the target that it contributes. -->
 
 ## Affected users and systems
 
@@ -65,3 +65,18 @@ Keep names, recordings and other personal data outside git, and link to them.
 | # | Question | Who can answer it |
 | --- | --- | --- |
 | Q-1 | | |
+
+## Decision
+
+<!--
+Fill this in when the approver decides. They can merge the pull request themselves, or someone can record the decision for them.
+If someone else records it, the link is required.
+-->
+
+- **Decision:**
+- **Decided by:** <!-- the approver's role -->
+- **Date:** <!-- YYYY-MM-DD -->
+- **Reason:**
+- **Conditions:** <!-- What must be true before the next stage, and any limit, such as "discovery only". Name who can answer each one. Write "None" if there are none. -->
+- **Recorded by:** <!-- "The approver", or the role of the person who recorded it -->
+- **Where they decided:** <!-- Link to the email, message or meeting notes -->

@@ -17,7 +17,7 @@ Hold the review on the planned date, even if the result looks obvious. A review 
 
 ## Result
 
-<!-- Copy the metric, baseline and target from the intake. Do not change the target after the fact. -->
+<!-- Copy the metric, baseline and target from the intake, and add a row for each supporting measure. The result depends on the first row. Do not change the target after the fact. -->
 
 | Success metric | Baseline | Target | Actual | Data source |
 | --- | --- | --- | --- | --- |

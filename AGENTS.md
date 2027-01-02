@@ -15,7 +15,7 @@ This repo holds a product team's intakes, intents, specs and decisions, and the 
 | `metrics/` | Metric definitions |
 | `ops/` | Templates for monitoring, incidents and outcome reviews |
 | `engineering-kit/` | Starter files to copy into code repos. The instructions in that folder are for those repos, not for this one. |
-| `drafts/` | Unfinished work, which git ignores |
+| `drafts/` | Unfinished work, which git ignores. Share a draft only when the PM asks, and never add the whole folder. |
 
 ## How work moves
 
@@ -34,7 +34,7 @@ If your tool does not load skills on its own, open `skills/<name>/SKILL.md` and 
 
 ## Rules
 
-- Do not approve anything, and do not say that a person approved, reviewed or decided something unless they told you so.
+- Do not approve anything, and do not say that a person approved, reviewed or decided something unless they told you so. When someone records a decision for an approver, ask who decided, when, and for a link to where they decided.
 - Do not invent numbers, evidence, customer quotes or policy. Record a gap as an open question.
 - Never renumber or reuse an ID after approval.
 - Do not write scores by hand, and never edit `score_at_approval` or `rubric_version_at_approval`.
@@ -49,7 +49,7 @@ If your tool does not load skills on its own, open `skills/<name>/SKILL.md` and 
 | Install what the scripts need | `python -m pip install -r requirements.txt` |
 | Check and score one intake | `python scripts/score.py <intake.md>` |
 | Update `backlog.csv` | `python scripts/score.py` |
-| Approve an intake, when the approver asks for it | `python scripts/score.py --approve <intake.md>` |
+| Record the approval of an intake, after the approver decides | `python scripts/score.py --approve <intake.md>` |
 | Copy the skills to where AI tools look for them | `python scripts/sync_skills.py` |
 
 After any change to `skills/`, run `python scripts/sync_skills.py` and commit the updated copies in the same pull request.

@@ -65,8 +65,21 @@ Take the next free number when you open the pull request. If two pull requests c
 
 ## Approval
 
-A file is approved when its pull request is merged by the named approver. The author sets `status: approved` in that pull request, so the merge makes the status true. The next stage starts only after the merge.
+A file is approved when the named approver has said yes, and the pull request that records it is merged. There are two ways to do that:
 
-Intakes have one extra step. Run `python scripts/score.py --approve <path to intake.md>` in the approval pull request. It sets the status to approved, and records the score and the rubric version that applied on that day.
+- **The approver merges the pull request.** Their merge is the approval.
+- **Someone records the decision for them.** Many approvers decide in a meeting, an email or a chat, and never open this repo. The PM fills in the Decision section, with a link to where the approver decided, and can then merge. That merge confirms that the decision was made. It does not make the decision.
 
-Keep unfinished work in `drafts/`, which git ignores. Keep sensitive data out of git entirely, and link to where it is stored.
+The link matters, because the person who records a decision is often the person who wrote the file. Without it, nobody can tell a real approval from someone approving their own work.
+
+The author sets `status: approved` in the same pull request, so the merge makes the status true. The next stage starts only after the merge.
+
+If your branch rules require a review from a code owner, choose people who work in this repo, such as product operations.
+
+Intakes have one extra step. After the approver decides, run `python scripts/score.py --approve <path to intake.md>` in that pull request. It sets the status to approved, and records the score and the rubric version that applied on that day.
+
+## Drafts
+
+Keep unfinished work in `drafts/`, which git ignores, so that nobody shares a private document by accident. To back up a draft or let someone else continue it, `write-intake` can share that one file on its own branch, such as `draft/phone-payments`. Everyone with access to the repo can then read it. Drafts never go to `main`, and a check fails any pull request that contains one.
+
+Keep sensitive data out of git entirely, and link to where it is stored.
