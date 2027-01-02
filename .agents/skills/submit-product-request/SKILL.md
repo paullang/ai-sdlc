@@ -17,65 +17,57 @@ This skill needs no other files, so it also works in a chat.
 - Do not ask about anything they have already told you.
 - Do not analyze or challenge the request. Record concerns for the product team under "Notes for the product team".
 - Keep their own words. The team that builds the solution may never meet them.
-- Do not invent numbers. Record theirs as they gave them, and mark guesses as guesses.
+- Do not invent numbers. Record theirs as they gave them, and mark guesses as guesses. If you calculate a figure from theirs, say so.
 - Leave out customer names, card numbers and other personal data. Say where to find them instead.
 - Do not promise that the request will be approved, or when.
 
 ## Steps
 
 1. **Let them explain first.** If they have not done so already, ask what is going on and what they would like to change. Take any numbers, tables or documents that they offer.
-2. **Fill the gaps.** Check what they said against this list, and ask only about what is missing:
+2. **Fill the gaps.** Check what they said against this list, and ask only about what is missing. Cover each missing item once before you ask a second question about any of them, so that Size does not use up the questions:
    - **Problem:** what goes wrong or takes too long? If they describe only a solution, ask what it would fix.
    - **Who:** which people or teams does it affect?
    - **Size:** how often does it happen, or how much time or money does it take? A rough figure is fine.
    - **Today:** how do they deal with it now?
    - **If nothing changes:** what happens?
    - **Deadline:** is there a date that matters?
-3. **Follow up once when an answer is vague.** For "it takes hours", ask about how many hours a week. Then move on.
-4. **Stop early.** Five questions is the limit, not the goal. If gaps remain after five, list them under "Not known yet" and finish. Asking where to send the request does not count.
-5. **Show the request** in the format below, as text they can copy, and correct anything they disagree with. Save a file only if they ask for one.
-6. **Help them to send it.** See "Where requests go".
+3. **Follow up once when an answer is vague.** For "it takes hours", ask about how many hours a week. Then move on. This counts as one of the questions.
+4. **Stop early.** Five questions is the limit, not the goal. If gaps remain after five, list them under "Not known yet" and finish.
+5. **Show the request** in the format below, and correct anything they disagree with. Save a file only if they ask for one.
+6. **Send it to the product team.** See "Where requests go".
 
 A request is complete when each item in the list has an answer, or says who might know.
 
 ## Format
 
-```
-# Request: <short title that names the problem>
+Write the request as a normal formatted message, with a heading for each section. Never put it in a code block, because the person would see the symbols instead of the formatting.
 
-- **From:** <role and team>
-- **Date:** <YYYY-MM-DD>
+Use a short title that names the problem, then the person's role and team, and the date. Then add these sections:
 
-## In their words
-<The message in which they first explained it, copied exactly. Replace customer names and personal data with [removed].>
-
-## Problem
-<What happens today, who it affects, and how they deal with it now>
-
-## Size
-<How often, how much time or money. Mark guesses. Include any figures they shared, and where those come from.>
-
-## If nothing changes
-<What happens, and any date that matters>
-
-## Their idea
-<The solution they have in mind, in their words, and anything they suggest for later. Write "None" if they have none.>
-
-## Not known yet
-<Each gap, and who might know>
-
-## Notes for the product team
-<Concerns or questions that came up, such as rules that may apply. The person can see these, but does not have to answer them.>
-```
+- **In their words:** the message in which they first explained it, copied exactly and shown as a quote. Replace customer names and personal data with [removed].
+- **Problem:** what happens today, who it affects, and how they deal with it now
+- **Size:** how often, and how much time or money. Mark guesses. Include any figures they shared, and where those come from.
+- **If nothing changes:** what happens, and any date that matters
+- **Their idea:** the solution they have in mind, and anything they suggest for later. Write "None" if they have none.
+- **Not known yet:** each gap, and who might know
+- **Notes for the product team:** concerns or questions that came up, such as rules that may apply. The person can see these, but does not have to answer them.
 
 ## Where requests go
 
-`<link to the request form, ticket queue or channel>`
+The product team fills in these two lines once:
 
-- If that line is still a placeholder, ask the person where the product team takes requests.
-- If you have a tool that can create the entry, offer to do it, and wait for a yes. Otherwise, give them the text to paste.
-- Say that it was sent only after it was. Until then, tell them that nobody else can see it.
-- Tell them that the product team does the rest, and may come back with a question.
+- **Queue:** `<the tool and the exact place in it, such as an Airtable table, a Jira project or the issues in a repo>`
+- **Link:** `<a page where people can submit a request themselves>`
+
+Never ask the person where requests go, and never choose a place yourself. Use the first of these that applies:
+
+1. **The queue is filled in, and you have a tool that can add to it.** When you show the request, ask in the same message, "Shall I send this to the product team?" After a yes, add the title, who it is from, the date and the full request, with the status "New". If the tool has no status field, use a label. Then give them the link to it.
+2. **The link is filled in.** Give them the link, and tell them to copy the request into it.
+3. **Neither is filled in.** Say that the product team has not set up a place for requests yet, and suggest that they send it to the product manager they usually work with.
+
+If they have to copy the request and the formatting does not carry over, give them a version in plain text.
+
+Say that it was sent only after it was. Until then, tell them that nobody else can see it. Finish by telling them that the product team takes it from there once it has the request, and may come back with a question.
 
 ## Ownership
 
